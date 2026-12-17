@@ -39,22 +39,29 @@ body.veraltet .tour { color:#fff; }
 .tab.warn.act { background:var(--warn); color:#3a2a00; }
 .bar { height:5px; background:var(--card); border-radius:3px; overflow:hidden; margin-top:4px; }
 .bar>div { height:100%; background:var(--ok); width:0%; transition:width .25s; }
-.now { margin:10px; padding:14px 14px 12px; background:var(--card); border:2px solid var(--acc); border-radius:16px; }
-.now .lbl { font-size:12px; letter-spacing:1.5px; color:var(--acc); font-weight:700; }
-.mhead { display:flex; align-items:baseline; gap:9px; margin:0 0 9px; padding-bottom:9px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+/* Karte der aktuellen Position bewusst kompakt, damit die folgenden Positionen sichtbar sind:
+   Anwahl, Artikel und Menge in einer Zeile, darunter alle drei Knoepfe in einer Reihe (mind. 48 px hoch).
+   Das Etikett sitzt auf dem oberen Rahmen und braucht keine eigene Zeile. */
+.now { position:relative; margin:12px 10px 10px; padding:11px 10px 9px; background:var(--card); border:2px solid var(--acc); border-radius:14px; }
+.now .lbl { position:absolute; top:-9px; left:12px; padding:0 6px; line-height:15px; background:var(--bg); border-radius:5px; font-size:11px; letter-spacing:1.2px; color:var(--acc); font-weight:700; }
+.mhead { display:flex; align-items:center; gap:8px; margin:0; }
+.now .kbadge { font-size:12px; padding:3px 8px; border-radius:8px; }
 .kbadge { flex:0 0 auto; background:var(--acc); color:#04283d; font-size:14px; font-weight:800; padding:4px 10px; border-radius:9px; font-variant-numeric:tabular-nums; }
-.mname { font-size:17px; font-weight:800; line-height:1.25; color:var(--fg); word-break:break-word; }
-.nowrow { display:flex; align-items:center; gap:14px; margin-top:6px; }
-.nowsel { font-size:56px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; min-width:92px; }
-.nowqty { font-size:46px; font-weight:800; color:var(--ok); margin-left:auto; white-space:nowrap; }
-.nowname { font-size:19px; font-weight:600; margin-top:8px; line-height:1.3; }
-.nowart { font-size:12px; color:var(--dim); margin-top:3px; }
-.btnrow { display:flex; gap:10px; margin-top:12px; }
-.btnrow2 { display:flex; gap:10px; margin-top:9px; }
-.nowbtn { flex:1; padding:15px 8px; font-size:19px; font-weight:800; border:0; border-radius:12px; background:var(--ok); color:#03210f; }
+.mname { font-size:13px; font-weight:700; line-height:1.2; min-width:0; color:var(--fg); word-break:break-word; }
+/* Mehrere Anwahlen (z. B. 31+32+33): Artikel und Menge rutschen zusammen in die naechste Zeile. */
+.nowrow { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:7px; }
+.nowsel { flex:0 0 auto; font-size:36px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; min-width:44px; white-space:nowrap; }
+.nowrest { flex:1 1 220px; min-width:0; display:flex; align-items:center; gap:10px; }
+.nowtxt { flex:1; min-width:0; overflow-wrap:break-word; }
+.nowqty { flex:0 0 auto; font-size:34px; font-weight:800; line-height:1; color:var(--ok); white-space:nowrap; }
+.nowname { font-size:17px; font-weight:700; line-height:1.2; }
+.nowart { font-size:11px; color:var(--dim); margin-top:2px; }
+.btnrow { display:flex; gap:8px; margin-top:8px; }
+.btnrow button { min-height:48px; line-height:1.15; }
+.nowbtn { flex:1 1 0; min-width:0; padding:6px 4px; font-size:17px; font-weight:800; border:0; border-radius:12px; background:var(--ok); color:#03210f; }
 .nowbtn:disabled { opacity:.4; }
-.partbtn { flex:1; padding:13px 8px; font-size:15px; font-weight:800; border-radius:12px; background:#12304a; color:var(--acc); border:1.5px solid var(--acc); }
-.missbtn { flex:1; padding:13px 8px; font-size:15px; font-weight:800; border-radius:12px; background:#3a2f14; color:var(--warn); border:1.5px solid var(--warn); }
+.partbtn { flex:0 0 auto; padding:6px 7px; font-size:13px; font-weight:800; border-radius:12px; background:#12304a; color:var(--acc); border:1.5px solid var(--acc); }
+.missbtn { flex:0 0 78px; padding:6px 4px; font-size:13px; font-weight:800; border-radius:12px; background:#3a2f14; color:var(--warn); border:1.5px solid var(--warn); }
 .partpick { margin-top:12px; padding:12px; background:#0f1620; border:1.5px solid var(--acc); border-radius:12px; }
 .partpick .pq { font-size:14px; color:var(--dim); text-align:center; }
 .partpick .pq b { color:var(--fg); }
@@ -180,7 +187,7 @@ h3.warn { color:var(--warn); }
 .skipbtn.ic { flex:0 0 auto; padding:6px 3px; color:var(--fg); border-color:var(--dim); }
 .fertigbtn span { white-space:nowrap; }
 /* sehr schmale Displays: Knoepfe enger, damit der gruene Knopf lesbar bleibt */
-@media (max-width:339px) { .next.fl { gap:4px; padding-left:6px; padding-right:6px; } .ic { min-width:38px; padding:6px 2px; } .ic small { font-size:9px; letter-spacing:0; } .skipbtn.ic { padding:6px 2px; } .fertigbtn { font-size:14px; padding:6px 2px; } }
+@media (max-width:339px) { .nowbtn { font-size:15px; } .partbtn { padding:6px 4px; font-size:12px; } .missbtn { flex-basis:70px; font-size:12px; } .next.fl { gap:4px; padding-left:6px; padding-right:6px; } .ic { min-width:38px; padding:6px 2px; } .ic small { font-size:9px; letter-spacing:0; } .skipbtn.ic { padding:6px 2px; } .fertigbtn { font-size:14px; padding:6px 2px; } }
 /* unter 300 px ist fuer die Woerter kein Platz: nur Symbole */
 @media (max-width:299px) { .ic small { display:none; } .ic { min-width:34px; } }
 .ic span { font-size:19px; line-height:1; }
@@ -990,11 +997,10 @@ function flowApp(DATA) {
       h += `<div class="now" id="nextitem">
         <div class="mhead"><span class="kbadge">Kiste ${state.tab + 1}</span><span class="mname">${esc(m.label)}</span></div>
         <div class="lbl">JETZT PACKEN</div>
-        <div class="nowrow"><span class="nowsel">${selTxt(it)}</span><span class="nowqty">\u00d7 ${it.qty}</span></div>
-        <div class="nowname">${esc(it.name)}</div><div class="nowart">${esc(it.art)}</div>`;
+        <div class="nowrow"><span class="nowsel">${selTxt(it)}</span>
+        <div class="nowrest"><div class="nowtxt"><div class="nowname">${esc(it.name)}</div><div class="nowart">${esc(it.art)}</div></div><span class="nowqty">\u00d7 ${it.qty}</span></div></div>`;
       if (ui.pickKey === key) h += partPicker(it, key);
-      else h += `<div class="btnrow"><button class="nowbtn" onclick="mark('${key}',1)">\u2713 Gepackt</button></div>
-        <div class="btnrow2"><button class="partbtn" onclick="startPart('${key}',${it.qty})">\u2248 Teilmenge</button><button class="missbtn" onclick="mark('${key}',2)">\u2717 Nicht vorr\u00e4tig</button></div>`;
+      else h += `<div class="btnrow"><button class="nowbtn" onclick="mark('${key}',1)">\u2713 Gepackt</button><button class="partbtn" onclick="startPart('${key}',${it.qty})">\u2248 Teilmenge</button><button class="missbtn" onclick="mark('${key}',2)">\u2717 Nicht vorr\u00e4tig</button></div>`;
       h += `</div>`;
     } else {
       const fehltN = miss.length + partial.length;
@@ -1696,8 +1702,8 @@ function render() {
       h += `<div class="now" id="nextitem">
         <div class="mhead"><span class="kbadge">Kiste ${state.tab+1}</span><span class="mname">${esc(m.label)}</span></div>
         <div class="lbl">JETZT PACKEN</div>
-        <div class="nowrow"><span class="nowsel">${selTxt(it)}</span><span class="nowqty">\u00d7 ${it.qty}</span></div>
-        <div class="nowname">${esc(it.name)}</div><div class="nowart">${esc(it.art)}</div>`;
+        <div class="nowrow"><span class="nowsel">${selTxt(it)}</span>
+        <div class="nowrest"><div class="nowtxt"><div class="nowname">${esc(it.name)}</div><div class="nowart">${esc(it.art)}</div></div><span class="nowqty">\u00d7 ${it.qty}</span></div></div>`;
       if (ui.pickKey === key) {
         const v = ui.pickVal, mv = it.qty - v;
         h += `<div class="partpick">
@@ -1707,8 +1713,7 @@ function render() {
           <div class="pickact"><button class="pickok" onclick="pickOk('${key}',${it.qty})">\u2713 \u00dcbernehmen</button><button class="pickcancel" onclick="pickCancel()">Abbrechen</button></div>
         </div>`;
       } else {
-        h += `<div class="btnrow"><button class="nowbtn" onclick="mark('${key}',1)">\u2713 Gepackt</button></div>
-          <div class="btnrow2"><button class="partbtn" onclick="startPart('${key}',${it.qty})">\u2248 Teilmenge</button><button class="missbtn" onclick="mark('${key}',2)">\u2717 Nicht vorr\u00e4tig</button></div>`;
+        h += `<div class="btnrow"><button class="nowbtn" onclick="mark('${key}',1)">\u2713 Gepackt</button><button class="partbtn" onclick="startPart('${key}',${it.qty})">\u2248 Teilmenge</button><button class="missbtn" onclick="mark('${key}',2)">\u2717 Nicht vorr\u00e4tig</button></div>`;
       }
       h += `</div>`;
     } else {
