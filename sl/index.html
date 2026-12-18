@@ -617,19 +617,18 @@ function flowApp(DATA) {
     // Kisten zurueck ins Auto. Kontroll-Schritt ohne eigenes Soll
     // (die zugehoerige Sollzeit ist je Tour bemessen und steckt in Nr. 3).
     // Ab Katalog v11 hat das Zurueckpacken eine eigene Taetigkeit (Nr. 20, Sollzeit je Standort).
-    // Reihenfolge (Auftrag des Inhabers 2026-12-05): im Kioskladen direkt nach Nr. 13, also VOR Kehren/Wischen
-    // (13 -> 20 -> 19 -> 16); an allen anderen Standorten unveraendert als letzter Schritt vor der Weiterfahrt.
-    // Die Schritt-ID bleibt in beiden Faellen 'sd<erstes Device>_3b'.
+    // Reihenfolge (Auftrag des Inhabers 2026-12-17, im Kioskladen schon seit 2026-12-05): an JEDEM Standort
+    // direkt nach Nr. 13, also VOR dem Kehren/Wischen, damit Platz zum Saubermachen ist
+    // (Kioskladen 13 -> 20 -> 19 -> 16, sonst 13 -> 20 -> 15). Die Schritt-ID bleibt 'sd<erstes Device>_3b'.
     const kistenZurueck = () => {
       if (T(20)) STEPS.push({id: 'sd' + sk + '_3b', nr: 20, t: titel(20), sub: st.name, ort: 1, soll: sollMin(20, 1)});
       else STEPS.push({id: 'sd' + sk + '_3b', nr: '3b', t: titel(3), sub: st.name, ort: 1, soll: 0});
     };
-    if (st.kiosk) kistenZurueck();
+    kistenZurueck();
     // Kehren: im Kioskladen Nr. 19, sonst Nr. 15 (Outdoor). "ohne 15" heisst: kein Kehren.
     const kehrNr = (st.kiosk && T(19)) ? 19 : 15;
     if (ohne.indexOf(15) < 0 && ohne.indexOf(kehrNr) < 0) STEPS.push({id: 'sd' + sk + '_' + kehrNr, nr: kehrNr, t: titel(kehrNr), sub: st.name, soll: sollMin(kehrNr, 1)});
     if (st.kiosk && ohne.indexOf(16) < 0) STEPS.push({id: 'sd' + sk + '_16', nr: 16, t: titel(16), sub: st.name, soll: sollMin(16, 1)});
-    if (!st.kiosk) kistenZurueck();
   });
   // Sicherheitsnetz: Automaten, die in keiner Gruppe auftauchen, bekommen trotzdem ihren Block.
   DATA.machines.forEach(m => {
