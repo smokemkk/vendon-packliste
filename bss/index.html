@@ -2,122 +2,1945 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Packliste BSS-Kiosk</title>
-<meta name="claude:search" content="Packliste für eine einmalige Befüllung von vier Verkaufsautomaten an einem Kiosk-Standort. Je Automat eine Abhakliste mit Fach, Artikel und Stückzahl, darunter eine Sammelliste aller Artikel fürs Lager. Farbiges Kopfband mit den Stückzahlen je Automat als Balken.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>OMS Lagerliste</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--sky:light-dark(#4fb3e8,#123a5c);--onsky:light-dark(#10223a,#e8f4fc);--line:light-dark(#d9e2ec,#22344a);--soft:light-dark(#5a6b80,#9fb0c4);--acc:#ff7a1a;--row:light-dark(#f4f8fb,#102236)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-header{background:var(--sky);color:var(--onsky)}
-h1,h2{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,52px);font-weight:700}
-h2{font-size:clamp(22px,3vw,30px);font-weight:600}
-.meta{margin:0 0 10px;font-weight:600}
-.sub{margin:12px 0 0;max-width:62ch}
-.bars{display:grid;gap:10px;margin-top:28px}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-weight:600}
-.bar span:last-child{text-align:right}
-.track{height:22px;background:light-dark(rgba(16,34,58,.12),rgba(255,255,255,.1));border-radius:4px;overflow:hidden}
-.fill{height:100%;border-radius:4px}
-.prog{margin-top:22px;font-weight:600}
-.note{border:2px solid var(--acc);border-radius:8px;padding:16px 18px;margin-top:8px}
-.note h2{color:var(--acc);font-size:22px;margin-bottom:8px}
-.note ul{margin:0;padding-left:1.2em}
-.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
-.nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600}
-.dot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
-section.m{margin-top:36px}
-.mh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px}
-.mh .dot{width:20px;height:20px}
-.mh p{margin:0;color:var(--soft);font-weight:600}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:14px;color:var(--soft);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}
-td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
-td.n,th.n{text-align:right;white-space:nowrap}
-td.f{white-space:nowrap;font-weight:600}
-td.c{width:52px}
-tr.done td{color:var(--soft);text-decoration:line-through}
-tr.done td.c{text-decoration:none}
-input[type=checkbox]{width:26px;height:26px;margin:0;accent-color:var(--acc);cursor:pointer}
-input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.big{font-family:Outfit,Inter,sans-serif;font-size:20px;font-weight:600}
-small{color:var(--soft);font-size:13px}
-.tot td{font-weight:600;border-bottom:0}
-footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
-button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--row);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
-@media(max-width:600px){.bar{grid-template-columns:5.5em minmax(0,1fr) 3.5em}table{font-size:14px}td{padding:7px 4px}}
+:root { --bg:#101418; --card:#1b222b; --fg:#f2f5f8; --dim:#8fa0b0; --acc:#33b5ff; --ok:#2ecc71; --warn:#f5a623; --line:#2a3542; --old:#ff3b30; --oldbg:#4d1210; }
+/* touch-action:manipulation schaltet das Doppeltipp-Zoomen ab (schnelles Tippen
+   hintereinander); Scrollen und Zwei-Finger-Zoom bleiben moeglich. */
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+html,body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+body { padding-bottom:132px; }
+header { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 10px 6px; border-bottom:1px solid var(--line); }
+.tourrow { display:flex; justify-content:space-between; align-items:baseline; }
+.tour { font-size:15px; font-weight:700; color:var(--acc); }
+.agebadge { display:none; margin-left:7px; padding:3px 8px; border-radius:8px; font-size:11px; font-weight:800; letter-spacing:.6px; vertical-align:middle; }
+.agebadge.fresh { display:inline-block; background:#12331f; color:var(--ok); border:1px solid var(--ok); }
+.agebadge.warn { display:inline-block; background:#3a2f14; color:var(--warn); border:1px solid var(--warn); }
+.agebadge.old { display:inline-block; background:var(--oldbg); color:#ffe2e0; border:1px solid var(--old); }
+.agebadge.pruef { display:inline-block; background:#3a2f14; color:var(--warn); border:1px solid var(--warn); }
+.agebadge.none { display:inline-block; background:var(--card); color:var(--dim); border:1px solid var(--line); }
+#agebar { display:none; margin:7px -10px 0; padding:11px 12px; font-size:15px; font-weight:800; line-height:1.35; text-align:center; }
+#agebar.warn { display:block; background:#3a2f14; color:var(--warn); border-top:2px solid var(--warn); border-bottom:2px solid var(--warn); }
+#agebar.old { display:block; background:var(--oldbg); color:#ffe2e0; border-top:3px solid var(--old); border-bottom:3px solid var(--old); animation:oldpulse 1.6s ease-in-out infinite; }
+#agebar .sub { display:block; margin-top:3px; font-size:13px; font-weight:600; opacity:.9; }
+@keyframes oldpulse { 0%,100%{ filter:brightness(1); } 50%{ filter:brightness(1.5); } }
+@media (prefers-reduced-motion: reduce) { #agebar.old { animation:none; } }
+body.veraltet header { background:var(--oldbg); border-bottom:3px solid var(--old); }
+body.veraltet .tour { color:#fff; }
+.prog { font-size:14px; color:var(--dim); font-variant-numeric:tabular-nums; }
+.prog b { color:var(--ok); } .prog i { color:var(--warn); font-style:normal; }
+.tabs { display:flex; gap:6px; overflow-x:auto; padding:8px 0 4px; scrollbar-width:none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { flex:0 0 auto; padding:9px 13px; border-radius:20px; background:var(--card); color:var(--dim); font-size:14px; font-weight:600; border:1px solid var(--line); }
+.tab.act { background:var(--acc); color:#04283d; border-color:var(--acc); }
+.tab.done { color:var(--ok); border-color:var(--ok); }
+.tab.warn { color:var(--warn); border-color:var(--warn); }
+.tab.warn.act { background:var(--warn); color:#3a2a00; }
+.bar { height:5px; background:var(--card); border-radius:3px; overflow:hidden; margin-top:4px; }
+.bar>div { height:100%; background:var(--ok); width:0%; transition:width .25s; }
+/* Karte der aktuellen Position bewusst kompakt, damit die folgenden Positionen sichtbar sind:
+   Anwahl, Artikel und Menge in einer Zeile, darunter alle drei Knoepfe in einer Reihe (mind. 48 px hoch).
+   Das Etikett sitzt auf dem oberen Rahmen und braucht keine eigene Zeile. */
+.now { position:relative; margin:12px 10px 10px; padding:11px 10px 9px; background:var(--card); border:2px solid var(--acc); border-radius:14px; }
+.now .lbl { position:absolute; top:-9px; left:12px; padding:0 6px; line-height:15px; background:var(--bg); border-radius:5px; font-size:11px; letter-spacing:1.2px; color:var(--acc); font-weight:700; }
+.mhead { display:flex; align-items:center; gap:8px; margin:0; }
+.now .kbadge { font-size:12px; padding:3px 8px; border-radius:8px; }
+.kbadge { flex:0 0 auto; background:var(--acc); color:#04283d; font-size:14px; font-weight:800; padding:4px 10px; border-radius:9px; font-variant-numeric:tabular-nums; }
+.mname { font-size:13px; font-weight:700; line-height:1.2; min-width:0; color:var(--fg); word-break:break-word; }
+/* Mehrere Anwahlen (z. B. 31+32+33): Artikel und Menge rutschen zusammen in die naechste Zeile. */
+.nowrow { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:7px; }
+.nowsel { flex:0 0 auto; font-size:36px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; min-width:44px; white-space:nowrap; }
+.nowrest { flex:1 1 220px; min-width:0; display:flex; align-items:center; gap:10px; }
+.nowtxt { flex:1; min-width:0; overflow-wrap:break-word; }
+.nowqty { flex:0 0 auto; font-size:34px; font-weight:800; line-height:1; color:var(--ok); white-space:nowrap; }
+.nowname { font-size:17px; font-weight:700; line-height:1.2; }
+.nowart { font-size:11px; color:var(--dim); margin-top:2px; }
+.btnrow { display:flex; gap:8px; margin-top:8px; }
+.btnrow button { min-height:48px; line-height:1.15; }
+.nowbtn { flex:1 1 0; min-width:0; padding:6px 4px; font-size:17px; font-weight:800; border:0; border-radius:12px; background:var(--ok); color:#03210f; }
+.nowbtn:disabled { opacity:.4; }
+.partbtn { flex:0 0 auto; padding:6px 7px; font-size:13px; font-weight:800; border-radius:12px; background:#12304a; color:var(--acc); border:1.5px solid var(--acc); }
+.missbtn { flex:0 0 78px; padding:6px 4px; font-size:13px; font-weight:800; border-radius:12px; background:#3a2f14; color:var(--warn); border:1.5px solid var(--warn); }
+.partpick { margin-top:12px; padding:12px; background:#0f1620; border:1.5px solid var(--acc); border-radius:12px; }
+.partpick .pq { font-size:14px; color:var(--dim); text-align:center; }
+.partpick .pq b { color:var(--fg); }
+.pickrow { display:flex; align-items:center; justify-content:center; gap:16px; margin:12px 0 6px; }
+.stepbtn { width:58px; height:58px; font-size:32px; font-weight:800; border-radius:14px; border:1.5px solid var(--acc); background:var(--card); color:var(--acc); line-height:1; }
+.stepbtn:disabled { opacity:.3; }
+.pickval { font-size:46px; font-weight:800; min-width:80px; text-align:center; font-variant-numeric:tabular-nums; color:var(--ok); }
+input.pickval { width:112px; padding:2px 0; font-family:inherit; line-height:1.15; background:var(--bg); border:1.5px solid var(--line); border-radius:12px; -webkit-appearance:none; appearance:none; }
+input.pickval:focus { outline:none; border-color:var(--acc); }
+.pickmiss { text-align:center; font-size:13px; color:var(--warn); min-height:16px; margin-bottom:6px; }
+.pickact { display:flex; gap:10px; }
+.pickok { flex:2; padding:14px 8px; font-size:16px; font-weight:800; border:0; border-radius:12px; background:var(--ok); color:#03210f; }
+.pickcancel { flex:1; padding:14px 8px; font-size:15px; font-weight:700; border-radius:12px; background:var(--card); color:var(--fg); border:1.5px solid var(--line); }
+li .psub { display:block; font-size:11px; color:var(--warn); margin-top:2px; }
+.mgroup .dev { color:var(--dim); font-weight:500; font-size:12px; }
+.alldone { margin:10px; padding:20px; text-align:center; background:var(--card); border:2px solid var(--ok); border-radius:16px; font-size:20px; font-weight:800; color:var(--ok); }
+.alldone.w { border-color:var(--warn); color:var(--warn); font-size:17px; }
+.report { display:block; width:calc(100% - 24px); margin:14px 12px; padding:15px; font-size:17px; font-weight:800; border:0; border-radius:12px; background:var(--warn); color:#3a2a00; }
+.report.z { background:#12304a; color:var(--acc); border:1.5px solid var(--acc); }
+.sendinfo { margin:10px 12px; padding:12px 13px; background:var(--card); border:1px solid var(--line); border-radius:12px; font-size:14px; line-height:1.4; }
+.sendst { margin:-6px 14px 14px; font-size:13px; color:var(--dim); display:flex; justify-content:space-between; gap:10px; align-items:center; }
+.sendst .ok { color:var(--ok); font-weight:700; }
+.sendinfo.frage { border:2px solid var(--ok); font-size:15px; font-weight:700; }
+.fragebtn { display:flex; gap:8px; } .fragebtn .report { margin:10px 0 0; flex:1; width:auto; padding:12px; font-size:15px; }
+.report:disabled { opacity:.4; }
+.altlink { background:none; border:0; padding:4px 0; color:var(--acc); font-size:13px; text-decoration:underline; }
+ul { list-style:none; margin:4px 10px; padding:0; }
+li { display:flex; align-items:center; gap:11px; padding:13px 11px; border-bottom:1px solid var(--line); font-size:16px; }
+li .sel { font-size:23px; font-weight:800; min-width:58px; font-variant-numeric:tabular-nums; }
+li .nm { flex:1; line-height:1.25; }
+li .art { display:block; font-size:11px; color:var(--dim); }
+li .qty { font-size:23px; font-weight:800; color:var(--ok); white-space:nowrap; }
+li.done { opacity:.38; }
+li.done .nm, li.done .sel { text-decoration:line-through; }
+li.miss { background:#2a2210; }
+li.miss .qty { color:var(--warn); }
+li .box { width:26px; height:26px; border:2px solid var(--dim); border-radius:7px; flex:0 0 auto; display:flex; align-items:center; justify-content:center; font-weight:800; color:#03210f; }
+li.done .box { background:var(--ok); border-color:var(--ok); }
+li.miss .box { background:var(--warn); border-color:var(--warn); color:#3a2a00; }
+li .xbtn { flex:0 0 auto; padding:8px 10px; font-size:13px; font-weight:800; color:var(--warn); background:transparent; border:1.5px solid var(--warn); border-radius:9px; }
+h3 { margin:16px 12px 2px; font-size:13px; color:var(--dim); letter-spacing:1px; text-transform:uppercase; }
+h3.warn { color:var(--warn); }
+.mgroup { margin:14px 12px 4px; font-size:14px; font-weight:700; color:var(--acc); }
+.hint { margin:8px 12px 16px; font-size:13px; color:var(--dim); line-height:1.4; }
+.next { position:fixed; left:0; right:0; bottom:0; z-index:6; background:linear-gradient(#141a21f2,#141a21); border-top:1px solid var(--line); padding:7px 10px 10px; display:flex; gap:12px; align-items:stretch; }
+.next.fl { gap:6px; }
+.undo { flex:0 0 auto; align-self:center; padding:13px 14px; font-size:15px; font-weight:800; border-radius:12px; border:1.5px solid var(--dim); background:var(--card); color:var(--fg); }
+.undo:disabled { opacity:.35; }
+.vbtns { display:flex; gap:7px; align-items:center; }
+.vbtn { padding:7px 11px; font-size:17px; border-radius:11px; border:1.5px solid var(--line); background:var(--card); }
+.vbtn.on { border-color:var(--ok); background:#12331f; }
+.vbtn.mic.on { border-color:#ff5a5a; background:#3a1414; animation:pulse 1.4s infinite; }
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 #ff5a5a55} 50%{box-shadow:0 0 0 7px #ff5a5a00} }
+.heard { font-size:11px; color:var(--dim); max-width:46vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nx { flex:1; min-width:0; }
+.nx .lbl { font-size:11px; letter-spacing:1.5px; color:var(--dim); font-weight:700; }
+.nrow { display:flex; align-items:center; gap:10px; padding:4px 2px 0; font-size:14px; color:var(--dim); }
+.nrow b { color:var(--fg); font-size:17px; min-width:44px; font-variant-numeric:tabular-nums; }
+.nrow .q { margin-left:auto; color:var(--ok); font-weight:700; font-size:16px; white-space:nowrap; }
+.nrow .n { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#pinov { position:fixed; inset:0; z-index:99; display:none; align-items:center; justify-content:center; background:var(--bg); }
+.pinbox { width:min(86vw,340px); background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; text-align:center; }
+.pinbox h2 { margin:0 0 4px; font-size:19px; }
+.pinbox p { margin:0 0 14px; font-size:13px; color:var(--dim); }
+.pinbox input { width:100%; padding:14px; font-size:26px; text-align:center; letter-spacing:6px; border-radius:11px; border:1.5px solid var(--line); background:var(--bg); color:var(--fg); font-variant-numeric:tabular-nums; }
+.pinbox button { width:100%; margin-top:12px; padding:14px; font-size:17px; font-weight:800; border:0; border-radius:11px; background:var(--acc); color:#04283d; }
+#pinmsg { min-height:18px; margin-top:9px; font-size:13px; color:var(--warn); }
+.nodata { margin:40px 16px; text-align:center; color:var(--dim); font-size:16px; line-height:1.5; }
+/* --- Ablauf-Modus --- */
+/* Schritt-Karte bewusst kompakt: sie steht fest ueber der Ablauf-Liste und soll ihr Platz lassen. */
+.stepcard { margin:6px 10px; padding:8px 12px; background:var(--card); border:2px solid var(--acc); border-radius:14px; }
+.stepcard .shead { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.stepcard .kbadge { font-size:12px; padding:3px 8px; border-radius:8px; }
+.stepcard .stitle { flex:1; min-width:0; font-size:16px; font-weight:800; line-height:1.2; }
+.stepcard .ssub { width:100%; font-size:12px; color:var(--dim); margin-top:1px; line-height:1.25; }
+.stepcard .ssub:empty { display:none; }
+.tmrrow { display:flex; align-items:center; gap:12px; margin-top:4px; }
+.tmr { font-size:30px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; color:var(--ok); }
+.tmr.w { color:var(--warn); } .tmr.o { color:var(--old); }
+.soll { margin-left:auto; text-align:right; font-size:12px; color:var(--dim); line-height:1.25; }
+.soll b { color:var(--fg); font-size:14px; }
+.stepbtns { display:flex; gap:10px; margin-top:12px; }
+.skipbtn { flex:1; padding:6px 8px; font-size:14px; font-weight:800; border-radius:12px; background:var(--card); color:var(--dim); border:1.5px solid var(--line); }
+.steps { margin:6px 10px; }
+.srow { display:flex; align-items:center; gap:9px; padding:9px 8px; border-bottom:1px solid var(--line); font-size:14px; color:var(--dim); }
+.srow .snr { flex:0 0 auto; min-width:26px; text-align:center; font-weight:800; font-size:12px; color:var(--dim); border:1px solid var(--line); border-radius:7px; padding:3px 4px; }
+.srow .snm { flex:1; line-height:1.25; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.srow .snm small { display:block; font-size:11px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.srow .szeit { flex:0 0 auto; font-variant-numeric:tabular-nums; font-size:13px; }
+.srow.cur { color:var(--fg); background:#12202e; border-left:3px solid var(--acc); border-radius:6px; }
+.srow.cur .snr { color:var(--acc); border-color:var(--acc); }
+.srow.ok { opacity:.55; } .srow.ok .snr { color:var(--ok); border-color:var(--ok); }
+.srow.sk { opacity:.4; } .srow.sk .snm { text-decoration:line-through; }
+.sgroup { margin:14px 12px 2px; font-size:13px; font-weight:800; color:var(--acc); letter-spacing:.4px; }
+.navtabs { display:flex; gap:6px; padding:6px 0 4px; }
+.navtab { flex:1; text-align:center; padding:7px 4px; border-radius:12px; background:var(--card); color:var(--dim); font-size:13px; font-weight:700; border:1px solid var(--line); white-space:nowrap; }
+.navtab.pkt { color:#ffd54a; border-color:#ffd54a; font-size:15px; font-weight:800; }
+.navtab.pkt.act { background:#ffd54a; color:#3a2a00; }
+.navtab.pkt.neu { animation:pktbump .5s ease-out; }
+@keyframes pktbump { 0%{ transform:scale(1); } 40%{ transform:scale(1.25); } 100%{ transform:scale(1); } }
+/* Punktgewinn: ploppt klein in der Ecke unten rechts (ueber der Fussleiste) auf und verschwindet von selbst. */
+#pktpop { position:fixed; right:10px; bottom:92px; z-index:50; pointer-events:none; text-align:center; padding:8px 14px; border-radius:14px; background:#2b2205f2; border:2px solid #ffd54a; color:#ffd54a; font-size:26px; font-weight:900; line-height:1; white-space:nowrap; box-shadow:0 4px 16px #000c; transform-origin:right bottom; animation:pktpop 1.3s ease-out forwards; }
+#pktpop small { display:block; margin-top:4px; font-size:11px; font-weight:700; color:#fff3c4; }
+@keyframes pktpop { 0%{ opacity:0; transform:scale(.4); } 15%{ opacity:1; transform:scale(1.15); } 30%{ transform:scale(1); } 75%{ opacity:1; transform:translateY(-6px) scale(1); } 100%{ opacity:0; transform:translateY(-22px) scale(.9); } }
+#pktpop.gross { font-size:32px; box-shadow:0 0 0 4px #ffd54a33, 0 4px 18px #000c; }
+.pktteil { position:fixed; right:48px; bottom:112px; z-index:49; pointer-events:none; font-size:15px; line-height:1; animation:pktflug 1.1s ease-out forwards; }
+@keyframes pktflug { 0%{ opacity:1; transform:scale(.5); } 70%{ opacity:1; } 100%{ opacity:0; transform:translate(var(--dx), var(--dy)) scale(1.2) rotate(var(--rot)); } }
+@media (prefers-reduced-motion: reduce) { #pktpop { animation:pktfade 1.3s linear forwards; } .navtab.pkt.neu { animation:none; } .pktteil { display:none; } }
+@keyframes pktfade { 0%,80%{ opacity:1; } 100%{ opacity:0; } }
+.pktmax { font-size:13px; font-weight:600; color:var(--dim); margin-top:4px; }
+.srow.pkt { color:var(--fg); } .srow.pkt .z3 { min-width:84px; font-size:14px; font-weight:800; }
+.navtab.act { background:var(--acc); color:#04283d; border-color:var(--acc); }
+.navtab.warn { color:var(--warn); border-color:var(--warn); }
+.navtab.warn.act { background:var(--warn); color:#3a2a00; }
+.navtab.send { color:var(--ok); border-color:var(--ok); }
+.navtab.send.act { background:var(--ok); color:#03210f; }
+@media (max-width: 400px) { .navtabs { gap:4px; } .navtab { padding:7px 2px; font-size:12px; } .navtab.pkt { font-size:13px; } }
+.stepback { flex:0 0 auto; align-self:center; padding:13px 12px; font-size:15px; font-weight:800; border-radius:12px; border:1.5px solid var(--dim); background:var(--card); color:var(--fg); }
+.stepback:disabled { opacity:.35; }
+.stepback.pause.on { border-color:var(--warn); color:var(--warn); background:#3a2f14; }
+/* Knoepfe der Fussleiste mit Beschriftung: Symbol oben, Wort darunter. */
+.ic { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-width:46px; padding:6px 4px; line-height:1; }
+.skipbtn.ic { flex:0 0 auto; padding:6px 3px; color:var(--fg); border-color:var(--dim); }
+.fertigbtn span { white-space:nowrap; }
+/* sehr schmale Displays: Knoepfe enger, damit der gruene Knopf lesbar bleibt */
+@media (max-width:339px) { .nowbtn { font-size:15px; } .partbtn { padding:6px 4px; font-size:12px; } .missbtn { flex-basis:70px; font-size:12px; } .next.fl { gap:4px; padding-left:6px; padding-right:6px; } .ic { min-width:38px; padding:6px 2px; } .ic small { font-size:9px; letter-spacing:0; } .skipbtn.ic { padding:6px 2px; } .fertigbtn { font-size:14px; padding:6px 2px; } }
+/* unter 300 px ist fuer die Woerter kein Platz: nur Symbole */
+@media (max-width:299px) { .ic small { display:none; } .ic { min-width:34px; } }
+.ic span { font-size:19px; line-height:1; }
+.ic small { font-size:10px; font-weight:700; letter-spacing:.2px; color:var(--dim); white-space:nowrap; }
+.stepback.pause.on small { color:var(--warn); }
+.pausenote { margin-top:5px; padding:5px 10px; border-radius:9px; background:#3a2f14; color:var(--warn); font-weight:800; font-size:13px; text-align:center; }
+.z3 { flex:0 0 auto; min-width:52px; text-align:right; font-variant-numeric:tabular-nums; font-size:13px; }
+.srow.kopf { color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.5px; border-bottom:1.5px solid var(--dim); }
+.srow.summe { color:var(--fg); font-weight:800; border-top:2px solid var(--line); }
+.istwarn { color:var(--warn); } .istover { color:var(--old); } .istok { color:var(--ok); }
+.fertigbtn { flex:1; min-width:0; padding:6px 4px; font-size:15px; line-height:1.15; font-weight:800; border:0; border-radius:12px; background:var(--ok); color:#03210f; }
+.fertigbtn:disabled { opacity:.45; }
+.fillhint { margin:10px 2px 2px; font-size:13px; color:var(--dim); line-height:1.45; }
+/* Schritt-Karte (Timer) bleibt unter dem Kopf stehen; die Ablauf-Liste laeuft darunter mit. */
+.stepcard.fest { position:sticky; top:var(--kopf,0px); z-index:4; box-shadow:0 -11px 0 0 var(--bg), 0 6px 10px -4px #000a; }
 </style>
 </head>
 <body>
-<header class="band"><div class="in">
-<p class="meta" id="datum">Sonderbefüllung</p>
-<h1 id="titel">BSS-Kiosk</h1>
-<p class="sub">Frowin-von-Hutten-Straße 2, Bad Soden-Salmünster. Einmalige Befüllung ohne Tour: gebucht sind alle Fächer mit Bestand auf oder unter Kritisch, aufgefüllt bis Max.</p>
-<div class="bars" id="bars"></div>
-<p class="prog" id="prog"></p>
-</div></header>
-
-<main class="band"><div class="in">
-<div class="note">
-<h2>Gelb [43]: beim Befüllen gleich umbauen</h2>
-<ul>
-<li>Die Fächer unten sind schon die neue Belegung. Die Schritte stehen in der To-Do-Aufgabe „.Produktanpassung: [43] Frowin-von-Hutten-Straße 2 …“ in OMS Team.</li>
-<li>Ware mit Bestand umräumen: Takis Nacho nach 12/13, TOC nach 16/17, Dr. Doods nach 30/31, Jelly Straws nach 32/33, Fundiez nach 49.</li>
-<li>Doppelspirale 48/49 trennen (48: 15er, 49: 7er), 15er-Doppelspirale nach 52/53, 10er-Doppelspirale in 44/45.</li>
-<li>Amos MeloMochi kommt raus, falls noch Ware in 44/45 liegt.</li>
-</ul>
-</div>
-
-<nav class="nav" id="nav" aria-label="Automaten"></nav>
-<div id="liste"></div>
-
-<section class="m" id="lager">
-<div class="mh"><h2>Sammelliste fürs Lager</h2><p id="lagerinfo"></p></div>
-<div class="scroll"><table id="lagertab"><thead><tr><th>Artikel</th><th class="n">Stück</th><th>Automaten</th></tr></thead><tbody></tbody></table></div>
-</section>
-
-<p style="margin-top:24px"><button id="reset" type="button">Alle Haken entfernen</button></p>
-</div></main>
-
-<footer class="band"><div class="in" id="quelle">Quelle: Vendon-Buchung (refill), danach je Automat frisch geprüft.</div></footer>
-
+<div id="pinov"><div class="pinbox"><h2>&#128230; OMS Lagerliste</h2><p>Bitte PIN eingeben (einmalig)</p>
+<input id="pin" inputmode="numeric" autocomplete="off" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;">
+<button onclick="pinGo()">&Ouml;ffnen</button><div id="pinmsg"></div></div></div>
+<header>
+  <div class="tourrow"><span><span class="tour" id="ttl">&#128230; Lagerliste</span><span class="agebadge" id="agebadge"></span></span>
+    <span class="vbtns"><span class="heard" id="heard"></span><button class="vbtn" id="vb" onclick="toggleVoice()">&#128266;</button><button class="vbtn mic" id="mb" onclick="toggleMic()">&#127908;</button></span></div>
+  <div id="agebar" role="alert"></div>
+  <div class="tourrow"><span class="prog" id="zeitges"></span><span class="prog" id="prog"></span></div>
+  <div id="navzone"></div>
+  <div class="bar"><div id="bar"></div></div>
+</header>
+<div id="main"></div>
+<div class="next" id="botbar"><button class="undo" id="undo" onclick="undo()">&#8617; Zur&uuml;ck</button><div class="nx" id="nx"></div></div>
 <script>
-{
-const D={"datum": "2026-12-21", "items": 89, "stueck": 687, "automaten": [{"dev": 595813, "nr": "42", "farbe": "Pink", "hex": "#e8458b", "status": "OK", "stk": 199, "pos": [{"id": 17679163, "fach": "12", "k": 12, "name": "Only Grams 600 Puffs 1ml - Peach Papaya (Superior Blend", "ist": 9, "max": 24, "stk": 15}, {"id": 17679173, "fach": "19", "k": 19, "name": "Only Grams Dual Chamber Vape - Hollywood + Forbidden Gel", "ist": 3, "max": 8, "stk": 5}, {"id": 17679176, "fach": "22", "k": 22, "name": "Only Grams V2 Superior Vape 1ml - Honey Melon (Superior", "ist": 0, "max": 24, "stk": 24}, {"id": 17679170, "fach": "23", "k": 23, "name": "Only Grams V2 Superior Vape 1ml - Pink Lemonade (Superio", "ist": 0, "max": 24, "stk": 24}, {"id": 17679220, "fach": "25", "k": 25, "name": "Canapuff T9HC Vape - Euforic (T9HC, 95%)", "ist": 0, "max": 15, "stk": 15}, {"id": 17679178, "fach": "26", "k": 26, "name": "Butter Squishy - Grün (Crispy Wax)", "ist": 1, "max": 5, "stk": 4}, {"id": 17679203, "fach": "43", "k": 43, "name": "Jack Links - Beef Jerky Original (25g)", "ist": 3, "max": 11, "stk": 8}, {"id": 17679184, "fach": "44", "k": 44, "name": "Snickers - Protein Riegel (47g)", "ist": 0, "max": 13, "stk": 13}, {"id": 17679206, "fach": "45", "k": 45, "name": "Cheez It  - Cheese & Chilli (40g)", "ist": 1, "max": 5, "stk": 4}, {"id": 17679205, "fach": "47", "k": 47, "name": "Kuchenmeister - Puks Cheese Cake (75g)", "ist": 1, "max": 7, "stk": 6}, {"id": 17679189, "fach": "48", "k": 48, "name": "Kuchenmeister - Puks Filled Chocolate Cake (62g)", "ist": 3, "max": 7, "stk": 4}, {"id": 17679204, "fach": "49", "k": 49, "name": "Falcone -XXL-Cookies Schoko (50g)", "ist": 0, "max": 7, "stk": 7}, {"id": 17679193, "fach": "54", "k": 54, "name": "Airwaves - vers Sorten (3er pack)", "ist": 2, "max": 18, "stk": 16}, {"id": 17679196, "fach": "59", "k": 59, "name": "Snickers", "ist": 7, "max": 15, "stk": 8}, {"id": 17679215, "fach": "61", "k": 61, "name": "JANA Ice Tea - Pfirsich (500ml)", "ist": 0, "max": 5, "stk": 5}, {"id": 17679213, "fach": "62", "k": 62, "name": "Arizona - Green Tea (0,5l)", "ist": 0, "max": 5, "stk": 5}, {"id": 17679214, "fach": "63", "k": 63, "name": "QuickVit Durstlöscher - Kirsche (0,5)", "ist": 0, "max": 4, "stk": 4}, {"id": 17679198, "fach": "64", "k": 64, "name": "Durstlöscher - Pfirisch (0,5)", "ist": 0, "max": 4, "stk": 4}, {"id": 17679218, "fach": "65", "k": 65, "name": "Durstlöscher - Pfirisch (0,5)", "ist": 0, "max": 4, "stk": 4}, {"id": 17679199, "fach": "66", "k": 66, "name": "Durstlöscher - Zitrone (0,5)", "ist": 0, "max": 4, "stk": 4}, {"id": 17679200, "fach": "67", "k": 67, "name": "Capri Sun - Mystic Dragon (200ml)", "ist": 0, "max": 10, "stk": 10}, {"id": 17679201, "fach": "68", "k": 68, "name": "Capri sun - Monster Alarm", "ist": 0, "max": 10, "stk": 10}]}, {"dev": 595814, "nr": "43", "farbe": "Gelb", "hex": "#f2c200", "status": "OK", "stk": 229, "pos": [{"id": 17679049, "fach": "10/11", "k": 10, "name": "Takis Chips - Blue Heat (100g)", "ist": 0, "max": 8, "stk": 8}, {"id": 17679050, "fach": "12/13", "k": 12, "name": "Takis Chips - Nacho Intense (92,3g)", "ist": 1, "max": 8, "stk": 7}, {"id": 17679048, "fach": "14/15", "k": 14, "name": "Dipple Mais Chips - Sour Cream Onion (90g)", "ist": 0, "max": 8, "stk": 8}, {"id": 17679047, "fach": "18/19", "k": 18, "name": "Pophouse Caramel Popcorn - Tutti Frutti (140g)", "ist": 0, "max": 8, "stk": 8}, {"id": 17679051, "fach": "20/21", "k": 20, "name": "Samyang Buldak - Carbonara Hot Chicken Flavor (Pink)", "ist": 3, "max": 8, "stk": 5}, {"id": 17679057, "fach": "22/23", "k": 22, "name": "Samyang Buldak - Hot Chicken Ramen Käse (Gelb)", "ist": 3, "max": 8, "stk": 5}, {"id": 17679053, "fach": "24", "k": 24, "name": "Fripsy - Cheese (50g)", "ist": 1, "max": 5, "stk": 4}, {"id": 17679055, "fach": "25", "k": 25, "name": "Fripsy - Italian Mix (50g)", "ist": 1, "max": 6, "stk": 5}, {"id": 17679056, "fach": "26", "k": 26, "name": "Fripsy - Chicken (50g)", "ist": 3, "max": 6, "stk": 3}, {"id": 17679054, "fach": "27", "k": 27, "name": "Doritos Bits - Honey BBQ (30g)", "ist": 0, "max": 10, "stk": 10}, {"id": 17679071, "fach": "28", "k": 28, "name": "Crackzel Pretzel Pieces - Hot Buffalo Wings (85g)", "ist": 0, "max": 4, "stk": 4}, {"id": 17679090, "fach": "34/35", "k": 34, "name": "Bonjuks Rings Gummy Geeks (70g)", "ist": 3, "max": 10, "stk": 7}, {"id": 17679086, "fach": "36", "k": 36, "name": "Bonjuks Freeze Dried - Raspberry (70g)", "ist": 0, "max": 6, "stk": 6}, {"id": 17679087, "fach": "38", "k": 38, "name": "Skittles - Squishy Cloudz Fruits (94g)", "ist": 0, "max": 13, "stk": 13}, {"id": 17679070, "fach": "41", "k": 41, "name": "Hitschies - Saure Drachenzungen brizzle Bälle Limited My", "ist": 0, "max": 8, "stk": 8}, {"id": 17679083, "fach": "43", "k": 43, "name": "Gumi Yum - Minions (26g)", "ist": 0, "max": 7, "stk": 7}, {"id": 17679093, "fach": "44/45", "k": 44, "name": "Chaos Candy - Gummy Cluster Mixed Berries (85g)", "ist": 0, "max": 10, "stk": 10}, {"id": 17679080, "fach": "46", "k": 46, "name": "Trolli - Glühwürmchen Sauer (150g)", "ist": 2, "max": 11, "stk": 9}, {"id": 17679079, "fach": "47", "k": 47, "name": "Avesta - Lico Dips Apple (40g)", "ist": 0, "max": 7, "stk": 7}, {"id": 17679081, "fach": "48", "k": 48, "name": "Chaos Candy Line - Mixed Berries  (26g)", "ist": 0, "max": 15, "stk": 15}, {"id": 17679089, "fach": "50/51", "k": 50, "name": "Kinder Schoko Bon Crispy 67,2g", "ist": 0, "max": 5, "stk": 5}, {"id": 17679092, "fach": "52/53", "k": 52, "name": "McVities Flipz - Dark Chocolate (120g)", "ist": 0, "max": 15, "stk": 15}, {"id": 17679059, "fach": "54", "k": 54, "name": "Kinder Creamy - Milky & Crunchy", "ist": 0, "max": 15, "stk": 15}, {"id": 17679063, "fach": "55", "k": 55, "name": "Milka - Mini Choco Cookies (110g)", "ist": 0, "max": 5, "stk": 5}, {"id": 17679074, "fach": "59", "k": 59, "name": "M&M's - Cookie Dough (120g)", "ist": 2, "max": 7, "stk": 5}, {"id": 17679066, "fach": "63", "k": 63, "name": "Corny - Big Cinnamon Roll (40g)", "ist": 0, "max": 15, "stk": 15}, {"id": 17679069, "fach": "64", "k": 64, "name": "JouyCo Nicezz - Cornet Haselnuss (25g)", "ist": 0, "max": 10, "stk": 10}, {"id": 17679077, "fach": "69", "k": 69, "name": "Tabby - Chicken Chocolate (50g)", "ist": 0, "max": 10, "stk": 10}]}, {"dev": 595816, "nr": "44", "farbe": "Grün", "hex": "#1f9d55", "status": "OK", "stk": 50, "pos": [{"id": 17679113, "fach": "39", "k": 39, "name": "Elfbar Elfliq Liquid 20Mg/ml - Coconut Blueberry", "ist": 0, "max": 15, "stk": 15}, {"id": 17679114, "fach": "40", "k": 40, "name": "Elfbar Elfliq Liquid 20Mg/ml - Dragon Fruit Blueberry", "ist": 0, "max": 15, "stk": 15}, {"id": 17679116, "fach": "44", "k": 44, "name": "Elfbar Elfliq Liquid 20Mg/ml - Frozen Strawberry", "ist": 0, "max": 15, "stk": 15}, {"id": 17679136, "fach": "47", "k": 47, "name": "RandM Tornado Big Puff Prefilled Pod - Watermelon Ice (1", "ist": 0, "max": 5, "stk": 5}]}, {"dev": 595815, "nr": "45", "farbe": "Blau", "hex": "#2f6fe4", "status": "OK", "stk": 209, "pos": [{"id": 17679043, "fach": "11", "k": 11, "name": "Fanta - peach", "ist": 0, "max": 7, "stk": 7}, {"id": 17679025, "fach": "15", "k": 15, "name": "Fanta - Strawberry", "ist": 4, "max": 7, "stk": 3}, {"id": 17679038, "fach": "18", "k": 18, "name": "Pepsi - Cherry Vanilla UK (330ml)", "ist": 3, "max": 7, "stk": 4}, {"id": 17679002, "fach": "20", "k": 20, "name": "Coca Cola", "ist": 4, "max": 9, "stk": 5}, {"id": 17679024, "fach": "21", "k": 21, "name": "Coca Cola -  Zero", "ist": 0, "max": 9, "stk": 9}, {"id": 17679022, "fach": "22", "k": 22, "name": "Paulaner Spezi", "ist": 2, "max": 7, "stk": 5}, {"id": 17678996, "fach": "23", "k": 23, "name": "Fanta", "ist": 4, "max": 9, "stk": 5}, {"id": 17679006, "fach": "24", "k": 24, "name": "Fanta - Exotic", "ist": 4, "max": 9, "stk": 5}, {"id": 17679007, "fach": "25", "k": 25, "name": "Fanta - Exotic", "ist": 5, "max": 9, "stk": 4}, {"id": 17679012, "fach": "30", "k": 30, "name": "Red Bull", "ist": 4, "max": 9, "stk": 5}, {"id": 17679016, "fach": "31", "k": 31, "name": "Red Bull - Sugar Free", "ist": 3, "max": 9, "stk": 6}, {"id": 17679013, "fach": "32", "k": 32, "name": "Red Bull - June Berry", "ist": 3, "max": 9, "stk": 6}, {"id": 17679014, "fach": "33", "k": 33, "name": "Red Bull - Kokos Blaubeerre", "ist": 1, "max": 9, "stk": 8}, {"id": 17678995, "fach": "34", "k": 34, "name": "Red Bull - Kokos Blaubeerre (250ml)", "ist": 4, "max": 9, "stk": 5}, {"id": 17679015, "fach": "35", "k": 35, "name": "Red Bull - Kokos Blaubeerre", "ist": 4, "max": 9, "stk": 5}, {"id": 17679028, "fach": "36", "k": 36, "name": "Red Bull - White Peach Summer Edition (250ml)", "ist": 3, "max": 9, "stk": 6}, {"id": 17678994, "fach": "37", "k": 37, "name": "Red Bull", "ist": 5, "max": 9, "stk": 4}, {"id": 17679046, "fach": "42", "k": 42, "name": "Red Bull - Apricot", "ist": 5, "max": 9, "stk": 4}, {"id": 17679040, "fach": "43", "k": 43, "name": "Red Bull - The Glacier Gletschereis-Himbeere (250ml)", "ist": 0, "max": 9, "stk": 9}, {"id": 17679035, "fach": "45", "k": 45, "name": "Red Bull - Cherry Sugarfree (250ml)", "ist": 3, "max": 9, "stk": 6}, {"id": 17679021, "fach": "46", "k": 46, "name": "Red Bull - The Glacier Gletschereis-Himbeere (250ml)", "ist": 0, "max": 9, "stk": 9}, {"id": 17679034, "fach": "47", "k": 47, "name": "Mio Mio Mate - Original (0,33l)", "ist": 1, "max": 9, "stk": 8}, {"id": 17679003, "fach": "48", "k": 48, "name": "Coca Cola - Cherry (0,33l)", "ist": 0, "max": 9, "stk": 9}, {"id": 17679004, "fach": "50", "k": 50, "name": "Bembel - Apfelwein Cola", "ist": 4, "max": 7, "stk": 3}, {"id": 17679030, "fach": "53", "k": 53, "name": "Three Sixty Vodka - Energy (330ml)", "ist": 0, "max": 9, "stk": 9}, {"id": 17679001, "fach": "54", "k": 54, "name": "Gorbatschow - Lemon (0,5l)", "ist": 2, "max": 9, "stk": 7}, {"id": 17679008, "fach": "55", "k": 55, "name": "Jack Daniel`s - Cola (0,33l)", "ist": 2, "max": 7, "stk": 5}, {"id": 17679000, "fach": "56", "k": 56, "name": "Jack Daniel`s - Cola (0,33l)", "ist": 2, "max": 7, "stk": 5}, {"id": 17678997, "fach": "60", "k": 60, "name": "Vio - Wasser medium (0,5l)", "ist": 4, "max": 8, "stk": 4}, {"id": 17679026, "fach": "61", "k": 61, "name": "Volvic - Wasser naturell (0,5l)", "ist": 2, "max": 8, "stk": 6}, {"id": 17678998, "fach": "62", "k": 62, "name": "Powerade - Mountain Blast", "ist": 2, "max": 8, "stk": 6}, {"id": 17679031, "fach": "63", "k": 63, "name": "Monster Energie - Ultra Zero Zucker (500ml)", "ist": 0, "max": 7, "stk": 7}, {"id": 17679037, "fach": "66", "k": 66, "name": "Desperados Dose (0,5)", "ist": 1, "max": 7, "stk": 6}, {"id": 17679010, "fach": "67", "k": 67, "name": "Krombacher (0,5l)", "ist": 0, "max": 7, "stk": 7}, {"id": 17679009, "fach": "68", "k": 68, "name": "Krombacher (0,5l)", "ist": 0, "max": 7, "stk": 7}]}]};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='bss-packliste-'+D.datum;
-let hak={};try{hak=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){hak={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(hak))}catch(e){}};
-const [y,m,d]=D.datum.split('-').map(Number);
-const tag=new Date(y,m-1,d).toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
-document.getElementById('datum').textContent='Sonderbefüllung · '+tag;
-document.getElementById('titel').textContent=`BSS-Kiosk: ${D.stueck} Stück für ${D.automaten.length} Automaten`;
-const maxStk=Math.max(...D.automaten.map(a=>a.stk));
-document.getElementById('bars').innerHTML=D.automaten.map(a=>`<div class="bar"><span>[${esc(a.nr)}] ${esc(a.farbe)}</span><div class="track"><div class="fill" style="width:${(a.stk/maxStk*100).toFixed(1)}%;background:${esc(a.hex)}"></div></div><span>${esc(a.stk)} Stk</span></div>`).join('');
-document.getElementById('nav').innerHTML=D.automaten.map(a=>`<a href="#a${esc(a.dev)}"><span class="dot" style="background:${esc(a.hex)}"></span>[${esc(a.nr)}] ${esc(a.farbe)}</a>`).join('')+`<a href="#lager">Sammelliste</a>`;
-document.getElementById('liste').innerHTML=D.automaten.map(a=>`<section class="m" id="a${esc(a.dev)}">
-<div class="mh"><span class="dot" style="background:${esc(a.hex)}"></span><h2>[${esc(a.nr)}] ${esc(a.farbe)}</h2><p>${a.pos.length} Fächer · ${esc(a.stk)} Stück · Device ${esc(a.dev)}</p></div>
-<div class="scroll"><table><thead><tr><th class="c"><span hidden>Erledigt</span></th><th>Fach</th><th>Artikel</th><th class="n">Stück</th></tr></thead><tbody>
-${a.pos.map(p=>{const k=a.dev+'-'+p.id;return `<tr data-k="${esc(k)}" class="${hak[k]?'done':''}"><td class="c"><input type="checkbox" id="c-${esc(k)}" aria-label="${esc(p.name)} erledigt" ${hak[k]?'checked':''}></td><td class="f">${esc(p.fach)}</td><td>${esc(p.name)}<br><small>Bestand ${esc(p.ist)} → ${esc(p.max)}</small></td><td class="n big">${esc(p.stk)}</td></tr>`}).join('')}
-<tr class="tot"><td></td><td></td><td>Summe</td><td class="n big">${esc(a.stk)}</td></tr>
-</tbody></table></div></section>`).join('');
-const sam={};
-for(const a of D.automaten)for(const p of a.pos){const s=sam[p.name]||(sam[p.name]={stk:0,wo:[]});s.stk+=p.stk;s.wo.push(`${a.farbe} ${p.fach} (${p.stk})`)}
-const lager=Object.entries(sam).sort((x,y)=>x[0].localeCompare(y[0],'de'));
-document.getElementById('lagerinfo').textContent=`${lager.length} Artikel · ${D.stueck} Stück`;
-document.querySelector('#lagertab tbody').innerHTML=lager.map(([n,s])=>`<tr><td>${esc(n)}</td><td class="n big">${s.stk}</td><td><small>${esc(s.wo.join(', '))}</small></td></tr>`).join('');
-const prog=()=>{const n=D.automaten.reduce((t,a)=>t+a.pos.filter(p=>hak[a.dev+'-'+p.id]).length,0);document.getElementById('prog').textContent=`Abgehakt: ${n} von ${D.items} Fächern`};
-prog();
-document.getElementById('liste').addEventListener('change',e=>{const tr=e.target.closest('tr[data-k]');if(!tr)return;const k=tr.dataset.k;if(e.target.checked)hak[k]=1;else delete hak[k];tr.classList.toggle('done',!!hak[k]);save();prog()});
-document.getElementById('reset').addEventListener('click',()=>{hak={};save();document.querySelectorAll('#liste tr[data-k]').forEach(tr=>{tr.classList.remove('done');tr.querySelector('input').checked=false});prog()});
-addEventListener('claude:export',e=>{e.detail.setRows('#liste',D.automaten.flatMap(a=>a.pos.map(p=>({Automat:`[${a.nr}] ${a.farbe}`,Fach:p.fach,Artikel:p.name,'Stück':String(p.stk),Erledigt:hak[a.dev+'-'+p.id]?'ja':'nein'}))))});
+const LS=(()=>{try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return localStorage;}catch(e){const m={};return{getItem:k=>(k in m?m[k]:null),setItem:(k,v)=>{m[k]=String(v);},clear:()=>{for(const k in m)delete m[k];}};}})();
+// Schnelles Tippen hintereinander: Das Geraet deutet zwei Tipps als Doppeltipp und zoomt.
+// Nur ein zweiter schneller Tipp AN DERSELBEN STELLE (das ist der Doppeltipp) wird
+// abgefangen (kein Zoom) und genau einmal als normaler Klick ausgefuehrt, damit kein Tipp
+// verloren geht. Tipps an anderer Stelle, Wischen/Scrollen und Zwei-Finger-Gesten bleiben
+// unberuehrt; Eingabefelder sind ausgenommen. Ein danach eventuell noch vom Geraet
+// nachgelieferter Klick wird verworfen, damit nichts doppelt zaehlt.
+(() => {
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios) return;
+  let letzter = 0, lx = 0, ly = 0, x0 = 0, y0 = 0, bewegt = false, sperreBis = 0;
+  document.addEventListener('click', e => {
+    // Nur EIN nachgelieferter Klick an der Stelle des abgefangenen Tipps wird verworfen;
+    // Klicks an anderer Stelle bleiben unberuehrt.
+    if (e.isTrusted && Date.now() < sperreBis && Math.abs(e.clientX - lx) < 45 && Math.abs(e.clientY - ly) < 45) {
+      sperreBis = 0; e.preventDefault(); e.stopPropagation();
+    }
+  }, true);
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; bewegt = false; }
+    else bewegt = true;
+  }, {passive: true});
+  document.addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    if (!t || Math.abs(t.clientX - x0) > 10 || Math.abs(t.clientY - y0) > 10) bewegt = true;
+  }, {passive: true});
+  document.addEventListener('touchend', e => {
+    if (bewegt || e.touches.length) { letzter = 0; return; }
+    const jetzt = Date.now();
+    const doppel = jetzt - letzter < 400 && Math.abs(x0 - lx) < 45 && Math.abs(y0 - ly) < 45;
+    letzter = jetzt; lx = x0; ly = y0;
+    if (!doppel || !e.cancelable) return;
+    const t = e.target;
+    if (!t || !t.closest || t.closest('input,textarea,select')) return;
+    e.preventDefault();
+    sperreBis = jetzt + 350;
+    const z = t.closest('button,a,[onclick]');
+    if (z && z.isConnected && !z.disabled) z.click();
+  }, {passive: false});
+})();
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(pin, salt) {
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:200000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+}
+async function tryPin(pin) {
+  const r = await fetch('data.enc.json?t=' + Date.now(), {cache:'no-store'});
+  if (!r.ok) throw new Error('load');
+  const enc = await r.json();
+  const key = await deriveKey(pin, b64(enc.salt));
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(enc.iv)}, key, b64(enc.data));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+window.pinGo = async () => {
+  const pin = document.getElementById('pin').value.trim();
+  const msg = document.getElementById('pinmsg');
+  msg.textContent = 'Pr\u00fcfe \u2026';
+  try { const d = await tryPin(pin); LS.setItem('packliste_pin', pin); document.getElementById('pinov').remove(); startApp(d); }
+  catch(e) { msg.textContent = 'PIN falsch oder Daten nicht erreichbar.'; }
+};
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('pinov')) pinGo(); });
+(async () => {
+  const saved = LS.getItem('packliste_pin');
+  if (saved) { try { const d = await tryPin(saved); document.getElementById('pinov').remove(); startApp(d); return; } catch(e){} }
+  document.getElementById('pinov').style.display = 'flex';
+})();
+
+// ==================== Gemeinsames: Alters-Kennzeichnung ====================
+function kennzeichneAlter(DATA, listArt) {
+  document.getElementById('ttl').innerHTML = '&#128230; ' + listArt + ' ' + DATA.tour + ' &middot; ' + (DATA.datum || '&#8211;');
+  document.title = listArt + ' ' + DATA.tour + ' ' + (DATA.datum || '');
+  const alterTage = (() => {
+    const s = String(DATA.datum || '');
+    if (s.length === 0) return '';
+    if (s.length !== 10 || s.charAt(4) !== '-' || s.charAt(7) !== '-') return null;
+    const nurZiffern = x => { for (let i = 0; i < x.length; i++) { const c = x.charCodeAt(i); if (c < 48 || c > 57) return false; } return x.length > 0; };
+    const jS = s.slice(0, 4), mS = s.slice(5, 7), tS = s.slice(8, 10);
+    if (!nurZiffern(jS) || !nurZiffern(mS) || !nurZiffern(tS)) return null;
+    const j = Number(jS), m = Number(mS), t = Number(tS);
+    if (j < 2000 || j > 2999 || m < 1 || m > 12 || t < 1 || t > 31) return null;
+    const ms = Date.UTC(j, m - 1, t);
+    const roundtrip = new Date(ms);
+    if (roundtrip.getUTCFullYear() !== j || roundtrip.getUTCMonth() !== m - 1 || roundtrip.getUTCDate() !== t) return null;
+    const jetzt = new Date();
+    const tage = Math.round((Date.UTC(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate()) - ms) / 86400000);
+    return Number.isFinite(tage) ? tage : null;
+  })();
+  const bd = document.getElementById('agebadge'), br = document.getElementById('agebar');
+  const setBanner = (klasse, haupt, sub) => {
+    br.textContent = '';
+    br.className = klasse;
+    br.appendChild(document.createTextNode('\u26A0\uFE0F ' + haupt));
+    const s = document.createElement('span');
+    s.className = 'sub'; s.textContent = sub;
+    br.appendChild(s);
+  };
+  const dstr = typeof alterTage === 'number'
+    ? String(DATA.datum).slice(8, 10) + '.' + String(DATA.datum).slice(5, 7) + '.' + String(DATA.datum).slice(0, 4)
+    : '';
+  if (alterTage === '') { bd.className = 'agebadge none'; bd.textContent = 'KEINE LISTE'; return; }
+  if (alterTage === null) {
+    bd.className = 'agebadge pruef'; bd.textContent = 'DATUM PR\u00dcFEN';
+    setBanner('warn', 'Das Datum dieser Liste ist unbrauchbar.', 'Stand nicht bestimmbar - vor dem Packen den aktuellen Stand pr\u00fcfen.');
+    document.title = 'DATUM PR\u00dcFEN - ' + document.title;
+    return;
+  }
+  if (alterTage < 0) {
+    bd.className = 'agebadge pruef'; bd.textContent = 'DATUM PR\u00dcFEN';
+    setBanner('warn', 'Das Datum dieser Liste liegt in der Zukunft (' + dstr + ').',
+      'Stand nicht plausibel - vor dem Packen den aktuellen Stand pr\u00fcfen.');
+    document.title = 'DATUM PR\u00dcFEN - ' + document.title;
+    return;
+  }
+  if (alterTage === 0) { bd.className = 'agebadge fresh'; bd.textContent = 'HEUTE'; return; }
+  if (alterTage === 1) {
+    bd.className = 'agebadge warn'; bd.textContent = 'VON GESTERN';
+    setBanner('warn', 'Diese Liste ist von GESTERN (' + dstr + ')',
+      'Pr\u00fcfen, ob inzwischen eine neue Liste ver\u00f6ffentlicht wurde.');
+    document.title = '(gestern) ' + document.title;
+    return;
+  }
+  bd.className = 'agebadge old'; bd.textContent = alterTage + ' TAGE ALT';
+  setBanner('old', 'VERALTETE LISTE \u00b7 ' + alterTage + ' Tage alt (' + dstr + ')',
+    'Nicht nach dieser Liste arbeiten, bevor der aktuelle Stand gepr\u00fcft ist.');
+  document.body.classList.add('veraltet');
+  document.title = 'VERALTET (' + alterTage + ' Tage) - ' + document.title;
+}
+
+// ==================== Gemeinsames: Teilmenge per Tastatur ====================
+// Eingabefeld zwischen den Tasten -/+: Zahl antippen und eintippen (Ziffernblock).
+function pickFeld(v, key, qty) {
+  return `<input class="pickval" id="pickinp" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done" value="${v}"` +
+    ` onfocus="const t=this;setTimeout(()=>{try{t.setSelectionRange(0,9);}catch(e){}},0)" oninput="pickSet(this,${qty})"` +
+    ` onblur="if(this.value==='')this.value='0'" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();pickOk('${key}',${qty});}">`;
+}
+// Ziffern lesen, auf 0..Bedarf begrenzen, Hinweis und Tasten direkt aktualisieren
+// (kein Neuaufbau der Seite, sonst verliert das Feld den Fokus und die Tastatur schliesst).
+function pickLesen(el, qty) {
+  const roh = String(el.value).replace(/[^0-9]/g, '').slice(0, 4);
+  let v = roh === '' ? 0 : parseInt(roh, 10);
+  if (v > qty) v = qty;
+  const soll = roh === '' ? '' : String(v);
+  if (el.value !== soll) el.value = soll;
+  const mv = qty - v, pm = document.getElementById('pickmiss');
+  if (pm) pm.textContent = mv > 0 ? ('\u26a0 ' + mv + ' fehlt \u2013 wird gemeldet') : '\u2705 alles vorhanden';
+  const a = document.getElementById('pickminus'), b = document.getElementById('pickplus');
+  if (a) a.disabled = v <= 0;
+  if (b) b.disabled = v >= qty;
+  return v;
+}
+
+// ==================== Gemeinsames: Meldungen senden ====================
+// Primaer per E-Mail: Das Mail-Programm oeffnet sich mit Empfaenger, Betreff und Text. Die
+// Adresse steht nur in den verschluesselten Daten (DATA.mail), nie im oeffentlichen Quelltext.
+// Ohne Adresse (aeltere Daten) oder auf Wunsch (alt = true): Teilen-Menue, sonst Zwischenablage.
+// Rueckgabe 'mail' = Mail-Programm geoeffnet (ob abgeschickt, ist nicht erkennbar -> Rueckfrage),
+// 'geteilt' = ueber das Teilen-Menue versendet, 'kopiert' = nur Zwischenablage, false = abgebrochen.
+// Als "gesendet" zaehlt nur 'geteilt' oder 'mail' mit bestaetigter Rueckfrage (Nutzerentscheidung 2026-10-14).
+const MAILTO_MAX = 16000;
+function meldeAdresse(DATA) {
+  return (typeof DATA.mail === 'string' && /^[^\s@<>"?&]+@[^\s@<>"?&]+\.[a-z]{2,}$/i.test(DATA.mail)) ? DATA.mail : '';
+}
+function sendeHinweis(DATA) {
+  const an = meldeAdresse(DATA);
+  return an ? '\u201eSenden\u201c \u00f6ffnet dein E-Mail-Programm \u2013 Empf\u00e4nger ' + an + ', Betreff und Text sind schon eingetragen, dort nur noch auf Senden tippen.'
+    : '\u201eSenden\u201c \u00f6ffnet das Teilen-Men\u00fc \u2013 die Liste bitte wie besprochen senden.';
+}
+async function sendeMeldung(DATA, titel, txt, alt) {
+  const info = t => { const el = document.getElementById('heard'); if (el) el.textContent = t; };
+  const an = meldeAdresse(DATA);
+  if (an && !alt) {
+    const url = 'mailto:' + an + '?subject=' + encodeURIComponent(titel) +
+      '&body=' + encodeURIComponent(txt.replace(/\r?\n/g, '\r\n'));
+    // Sehr lange mailto-Links kuerzen manche Mail-Apps still -> dann lieber das Teilen-Menue.
+    if (url.length <= MAILTO_MAX) {
+      window.location.href = url;
+      info('E-Mail ge\u00f6ffnet \u2013 dort auf Senden tippen');
+      return 'mail';
+    }
+    info('Bericht zu lang f\u00fcr den E-Mail-Knopf \u2013 bitte \u00fcber Teilen an ' + an + ' senden');
+  }
+  try { await navigator.share({title: titel, text: txt}); return 'geteilt'; }
+  catch (e) {
+    // Bewusst abgebrochenes Teilen-Menue: nichts kopieren, nichts werten.
+    if (e && e.name === 'AbortError') return false;
+    try { await navigator.clipboard.writeText(txt); info('Meldung kopiert \u2013 in Chat/Mail einf\u00fcgen'); return 'kopiert'; }
+    catch (e2) { info('Senden nicht m\u00f6glich \u2013 bitte Screenshot senden'); return false; }
+  }
+}
+
+// ==================== Gemeinsames: Text der Fehlt-Meldung ====================
+// Beide App-Pfade bauen die Meldung hier (gleicher Aufbau). Die Meldung wird maschinell gelesen:
+// Nur die Fehlpositionen (Kopf "Kiste <n> ... (Device <n>):", Zeilen "- Anwahl ... [id <n>]")
+// duerfen dort als Position erkannt werden - ihr Zeilenformat bleibt deshalb unveraendert.
+// Danach folgt als reine Information die Liste der noch nicht abgehakten Positionen (keine
+// Fehlmenge). Sie enthaelt bewusst keine dieser Kennungen; Namen werden zusaetzlich entschaerft.
+// Hoechstens OFFEN_MAX Positionen, damit die E-Mail kurz bleibt (wie beim Zeit-Protokoll).
+// Vor dem Entschaerfen: Unicode vereinheitlichen (NFKC, z. B. Vollbreiten-Zeichen), unsichtbare
+// Format- und ignorierbare Zeichen entfernen und Steuerzeichen/Zeilentrenner zu Leerzeichen machen -
+// sonst entstuende eine Kennung erst beim Lesen (z. B. wenn ein Wagenruecklauf in "[i<CR>d" entfernt
+// wird). Eckige Klammern werden im Block grundsaetzlich zu runden. "Device"/"Kiste" vor einer Zahl
+// wird auch mit Akzenten erkannt (zerlegte Form), falls ein Mailweg Akzente entfernt.
+const OFFEN_MAX = 30;
+const ohneMarker = s => String(s).normalize('NFKC')
+  .replace(/[\p{Cf}\p{Default_Ignorable_Code_Point}]/gu, '')
+  .replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, ' ')
+  .replace(/\[/g, '(').replace(/\]/g, ')')
+  .normalize('NFD')
+  .replace(/((?:d\p{M}*e\p{M}*v\p{M}*i\p{M}*c\p{M}*e|k\p{M}*i\p{M}*s\p{M}*t\p{M}*e)\p{M}*)[\s\p{M}]+(?=\p{M}*\d)/giu, '$1-')
+  .normalize('NFC')
+  .replace(/(gesamt)\s*:/gi, '$1 -')
+  .replace(/-(?=\s*anwahl)/gi, '\u2013');
+// ml = [{m, i, it, miss}] (Fehlpositionen), offen = [{m, i, it}] (Status 0 = noch nicht abgehakt).
+function fehltText(DATA, ml, offen) {
+  let txt = 'FEHLT-MELDUNG Packliste ' + DATA.tour + ' ' + DATA.datum + '\n';
+  let lastI = -1;
+  for (const e of ml) {
+    if (e.i !== lastI) { txt += '\nKiste ' + (e.i + 1) + ' \u00b7 ' + e.m.label + ' (Device ' + e.m.device + '):\n'; lastI = e.i; }
+    txt += '- Anwahl ' + e.it.sel.join('+') + ' \u00b7 ' + e.miss + '\u00d7 ' + e.it.name + ' \u00b7 ' + e.it.art + ' \u00b7 [id ' + e.it.id + ']\n';
+  }
+  txt += '\nGesamt: ' + ml.length + ' Position(en) mit Fehlmenge \u2013 bitte Bestand korrigieren.';
+  if (offen.length) {
+    txt += '\n\nNoch nicht abgehakt (keine Fehlmenge \u2013 nicht buchen): ' + offen.length + ' Position(en)\n';
+    let lastO = -1;
+    for (const o of offen.slice(0, OFFEN_MAX)) {
+      if (o.i !== lastO) { txt += ohneMarker('Automat ' + o.m.label + ' \u00b7 #' + o.m.device) + '\n'; lastO = o.i; }
+      txt += '  \u00b7 ' + ohneMarker('Anwahl ' + (o.it.sel.join('+') || '\u2013') + ' \u00b7 ' + o.it.qty + ' Stk. \u00b7 ' + o.it.name + ' \u00b7 ' + o.it.art) + '\n';
+    }
+    if (offen.length > OFFEN_MAX) txt += '  \u2026 und ' + (offen.length - OFFEN_MAX) + ' weitere\n';
+  }
+  return txt;
+}
+
+function startApp(DATA) {
+  if (DATA.plan && DATA.machines && DATA.machines.length) { flowApp(DATA); }
+  else { legacyApp(DATA); }
+}
+
+// ==================== Ablauf-Modus (Lagerliste) ====================
+// Gefuehrte Schritte mit Timern. Schritt-Titel und Sollwerte kommen aus den
+// verschluesselten Daten; hier steht nur neutrale Ablauf-Mechanik.
+function flowApp(DATA) {
+  kennzeichneAlter(DATA, 'Lagerliste');
+  const P = DATA.plan;
+  const KEY = 'lagerliste_' + DATA.datum + '_' + DATA.tour;
+  let state = JSON.parse(LS.getItem(KEY) || 'null') || {};
+  if (!state.items) {
+    // Uebernahme eines evtl. schon begonnenen Stands der klassischen Packliste desselben Tages,
+    // damit beim Umstieg auf die Lagerliste kein Pack-Fortschritt verloren geht.
+    try {
+      const alt = JSON.parse(LS.getItem('packliste_' + DATA.datum + '_' + DATA.tour) || 'null');
+      if (alt && alt.items) { state.items = alt.items; state.part = alt.part || {}; }
+    } catch(e) {}
+  }
+  if (!state.items) state.items = {};
+  if (!state.part) state.part = {};
+  if (!state.hist) state.hist = [];
+  if (!state.done) state.done = {};
+  if (!state.skipd) state.skipd = {};
+  if (!state.zeit) state.zeit = {};
+  if (typeof state.tab !== 'number') state.tab = 0;      // Kisten-Tab im Pack-Schritt
+  if (typeof state.step !== 'number') state.step = 0;    // Index in STEPS
+  if (typeof state.view !== 'number' || state.view < 0 || state.view > 4) state.view = 0;  // 0 = Ablauf, 1 = Fehlt, 2 = Zeit, 3 = Punkte, 4 = Senden
+  if (typeof state.pauseSum !== 'number') state.pauseSum = 0;  // Pausen-Sekunden gesamt
+  // Arbeitszeit mit Uhrzeit (Zeit-Protokoll): beginn = Start des ersten Schritt-Timers (Epoch-ms,
+  // wird nie neu gesetzt; 0 = nicht erfasst), ende = letzter Schritt-Stopp, pausen/luecken = [von, bis].
+  // Altstand ohne diese Felder: lief bisher nur der erste Schritt, ist dessen Start der Beginn.
+  if (state.beginn === undefined) {
+    const zeitDa = Object.keys(state.zeit).length || state.pausiert || state.pauseSum;
+    state.beginn = !zeitDa && state.aktiv && state.seit ? state.seit : (zeitDa || state.aktiv ? 0 : null);
+  }
+  // Nur gueltige Intervalle (Zahlen im Bereich 2020-2100, von <= bis); Fremdwerte werden verworfen.
+  const zp_ok = v => typeof v === 'number' && v > 1577836800000 && v < 4102444800000;
+  const paare = a => (Array.isArray(a) ? a : []).filter(x => Array.isArray(x) && x.length === 2 && zp_ok(x[0]) && zp_ok(x[1]) && x[0] <= x[1]);
+  state.pausen = paare(state.pausen);
+  state.luecken = paare(state.luecken);
+  if (!state.meld || typeof state.meld !== 'object') state.meld = {};  // gesendete Meldungen (fuer die Punkte)
+  // state.cur = stabile Kennung des angezeigten Schritts (state.step ist nur ein Index und
+  // waere nach einer Neuveroeffentlichung mit anderem Zuschnitt ein anderer Schritt - wichtig
+  // in der Pause, in der state.aktiv leer ist).
+  const save = () => { try { if (STEPS[state.step]) state.cur = STEPS[state.step].id; } catch (e) {} LS.setItem(KEY, JSON.stringify(state)); };
+
+  // ---- Schritt-Liste aufbauen ----
+  // Schritt-Titel kommen aus den entschluesselten Daten (P.taet[nr].n), nichts steht statisch hier.
+  const T = n => (P.taet || {})[String(n)] || null;
+  // Klammerzusatz am Ende entfaellt - ausser bei Nr. 15/19: dort unterscheidet NUR der Zusatz
+  // ("Outdoor-Standort" / "im Kioskladen") die beiden Kehr-Taetigkeiten.
+  const titel = n => { const t = T(n); return t && t.n ? ((n === 15 || n === 19) ? String(t.n) : String(t.n).replace(/\s*\([^)]*\)\s*$/, '')) : 'Schritt ' + n; };
+  const sollMin = (n, menge) => { const t = T(n); if (!t) return 0; let v = t.s * menge; if (String(t.e).charAt(0) === 's') v /= 60; return v; };
+  const pufVon = n => { const t = T(n); return (t && typeof t.p === 'number') ? t.p : 0.1; };
+  const M_BY_DEV = {}; DATA.machines.forEach((m, i) => { M_BY_DEV[m.device] = i; });
+  const stkVon = m => m.items.reduce((a, it) => a + it.qty, 0);
+  const stkGes = DATA.machines.reduce((a, m) => a + stkVon(m), 0);
+  const STEPS = [];
+  // Tatsaechlich offene Aufgaben je Automat (falls in den Tour-Daten enthalten): Anzahl fuer
+  // Nr. 8 (Muenzgeldbefuellungen) bzw. Nr. 9 (ToDos) ueber die genannten Automaten, sonst null.
+  const BD = (P.bedarf && P.bedarf.dev) || null;
+  // Offene Aufgaben NICHT erfasst: Mengen 0, Nr. 2/8/9 ohne Soll, Hinweis "ToDos nicht erfasst" (seit 2026-10-16).
+  const NE = !BD && P.bedarf_fehlt === 1;
+  const bedarfN = (nr, devs) => {
+    if (!BD) return null;
+    let n = 0;
+    devs.forEach(d => { const e = BD[String(d)]; if (e) n += (nr === 8 ? e.m : e.t) || 0; });
+    return Math.round(n * 100) / 100;
+  };
+  let fahrtN = 0;
+  const autoBlock = (dev, gebuendelt) => {
+    const mi = M_BY_DEV[dev]; if (mi == null) return;
+    const m = DATA.machines[mi];
+    const add = (nr, o) => STEPS.push(Object.assign({id: 'a' + dev + '_' + nr, nr, t: titel(nr), sub: m.label, dev, mi}, o || {}));
+    // In Laeden mit mehreren Automaten (gebuendelt) laufen ALLE Punkte ausser dem Befuellen
+    // als EIN Schritt fuer den ganzen Laden (siehe Standort-Aufbau) - hier bleibt dann nur Nr. 10.
+    if (!gebuendelt) {
+      add(5, {soll: sollMin(5, 1)});
+      add(6, {soll: sollMin(6, 1)});
+      add(7, {soll: sollMin(7, 1)});
+      // Bedarfs-Schritte: Sollzeit gilt JE EREIGNIS (ev:1) und zaehlt nicht je Automat in die
+      // Gesamt-Sollzeit; dort gehen stattdessen die Mengen-Annahmen der Tour ein (s. sollGesMin).
+      add(8, {skip: 1, ev: 1, soll: sollMin(8, 1), bn: bedarfN(8, [dev])});
+      add(9, {skip: 1, ev: 1, soll: sollMin(9, 1), bn: bedarfN(9, [dev])});
+    }
+    add(10, {mode: 'fill', soll: sollMin(10, stkVon(m))});
+    if (!gebuendelt) {
+      add(11, {soll: sollMin(11, 1)});
+      add(12, {soll: sollMin(12, 1)});
+      add(14, {soll: sollMin(14, 1)});
+    }
+  };
+  // Tages-Abweichungen aus den Tour-Daten: Punkte, die an diesem Tag vorab anfallen.
+  (P.vorab || []).forEach(v => {
+    if (!v || typeof v.nr !== 'number' || !T(v.nr)) return;
+    STEPS.push({id: 't' + v.nr + 'v', nr: v.nr, t: titel(v.nr), sub: String(v.sub || ''), soll: sollMin(v.nr, 1)});
+  });
+  STEPS.push({id: 't1', nr: 1, t: titel(1), sub: 'Alle Kisten dieser Tour', mode: 'pack', soll: sollMin(1, stkGes)});
+  // Seit Katalog v16: Schritte direkt nach dem Kistenpacken (Nr. 23/24), Reihenfolge wie im Katalog-Blatt.
+  (Array.isArray(P.nach_packen) ? P.nach_packen : []).forEach(nr => {
+    if (typeof nr !== 'number' || !T(nr)) return;
+    STEPS.push({id: 't' + nr, nr, t: titel(nr), sub: 'Nach dem Kistenpacken', soll: sollMin(nr, 1)});
+  });
+  // Menge fuer Nr. 2: Automaten mit offenen ToDos (falls bekannt), sonst die ToDo-Annahme der Tour.
+  const n2 = (typeof P.todos_auto === 'number') ? P.todos_auto : (P.todos || 0);
+  if (n2 > 0) STEPS.push({id: 't2', nr: 2, t: titel(2), sub: (typeof P.todos_auto === 'number') ? ('Für ' + n2 + ' Automaten mit offenen ToDos') : 'Nur bei Bedarf', skip: 1, soll: sollMin(2, n2)});
+  else if (NE) STEPS.push({id: 't2', nr: 2, t: titel(2), sub: 'ToDos nicht erfasst – nur bei Bedarf (ohne Soll)', skip: 1, soll: 0});
+  STEPS.push({id: 't3', nr: 3, t: titel(3), soll: sollMin(3, 1)});
+  // Kontrollen vor der Abfahrt mit eigener Sollzeit (aus den Tour-Daten, Reihenfolge wie dort).
+  (Array.isArray(P.lager_kontr) ? P.lager_kontr : []).forEach(nr => {
+    if (typeof nr !== 'number' || !T(nr)) return;
+    STEPS.push({id: 't' + nr, nr, t: titel(nr), sub: 'Vor der Abfahrt', soll: sollMin(nr, 1)});
+  });
+  // Fester Kontroll-Schritt ohne Soll (nicht Teil der Soll-Tabelle): vor der Abfahrt
+  // pruefen, dass alles verschlossen ist und das Licht aus ist.
+  // Ab Katalog v11 (P.abschl_vor) ist das Abschliessen vor der Abfahrt die Taetigkeit Nr. 18 mit Sollzeit.
+  if (P.abschl_vor && T(18)) STEPS.push({id: 't3a', nr: 18, t: titel(18), sub: 'Vor der Abfahrt: alles zu? Licht aus?', soll: sollMin(18, 1)});
+  else STEPS.push({id: 't3a', nr: '3a', t: 'Lager abschlie\u00dfen', sub: 'Alles zu? Licht aus?', soll: 0});
+  const seen = {};
+  (P.standorte || []).forEach((st, si) => {
+    const devs = (st.devs || []).filter(d => M_BY_DEV[d] != null);
+    if (!devs.length) return;
+    // Stabile Standort-Kennung = erstes Device des Standorts. Frueher der Positions-Index:
+    // bei Neuveroeffentlichung am selben Tag mit anderer Reihenfolge waeren gespeicherte
+    // Zeiten/Haken sonst still einem anderen Standort zugefallen.
+    // Praefixe 'sd'/'fd' sind bewusst verschieden von den frueheren Positions-Kennungen
+    // s<Index>_... / f<n> - eine alte Kennung kann so nie einer neuen gleichen.
+    const sk = devs[0];
+    fahrtN++; STEPS.push({id: 'fd' + sk, nr: 4, t: titel(4), sub: '\u2192 ' + st.name, fahrt: 1});
+    // Standort mit mehreren Automaten: alle Punkte ausser dem Befuellen in einem Rutsch fuer
+    // ALLE Automaten - vorab 5/6/7 (+ Bedarfs-Schritte 8/9), dann je Automat NUR das
+    // Befuellen in Reihenfolge, danach gebuendelt 11/12/14. Soll = Anzahl x Einzel-Soll.
+    // Ausnahme: Standorte mit Zwischenfahrt (zf) - dort liegen die Automaten raeumlich
+    // getrennt, ein gemeinsames Oeffnen/Abschliessen ist nicht moeglich.
+    const buendel = devs.length > 1 && !st.zf;
+    const gsub = st.name + ' \u00b7 alle ' + devs.length + ' Automaten';
+    const gpush = (nr, o) => STEPS.push(Object.assign({
+      id: 'sd' + sk + '_' + nr + 'g', nr, t: titel(nr), sub: gsub, ort: 1
+    }, o));
+    if (buendel) {
+      [5, 6, 7].forEach(nr => gpush(nr, {soll: sollMin(nr, devs.length)}));
+      [8, 9].forEach(nr => gpush(nr, {skip: 1, ev: 1, soll: sollMin(nr, 1), bn: bedarfN(nr, devs)}));
+    }
+    devs.forEach((dev, di) => {
+      // st.zf: gleiche Adresse, aber getrennte Positionen -> eigener Fahrt-Schritt
+      // zwischen den Automaten (zaehlt ins Fahrzeit-Budget der Tour).
+      if (st.zf && di > 0) {
+        const mZiel = DATA.machines[M_BY_DEV[dev]];
+        fahrtN++; STEPS.push({id: 'fz' + dev, nr: 4, t: titel(4), sub: '\u2192 ' + (mZiel ? mZiel.label : st.name), fahrt: 1});
+      }
+      seen[dev] = 1; autoBlock(dev, buendel);
+    });
+    if (buendel) {
+      [11, 12, 14].forEach(nr => gpush(nr, {soll: sollMin(nr, devs.length)}));
+    }
+    // st.ohne: Nummern der Punkte, die an diesem Standort entfallen (aus den Tour-Daten).
+    const ohne = st.ohne || [];
+    if (ohne.indexOf(13) < 0) STEPS.push({id: 'sd' + sk + '_13', nr: 13, t: titel(13), sub: st.name, soll: sollMin(13, 1)});
+    // Kisten zurueck ins Auto. Kontroll-Schritt ohne eigenes Soll
+    // (die zugehoerige Sollzeit ist je Tour bemessen und steckt in Nr. 3).
+    // Ab Katalog v11 hat das Zurueckpacken eine eigene Taetigkeit (Nr. 20, Sollzeit je Standort).
+    // Reihenfolge (Auftrag des Inhabers 2026-12-17, im Kioskladen schon seit 2026-12-05): an JEDEM Standort
+    // direkt nach Nr. 13, also VOR dem Kehren/Wischen, damit Platz zum Saubermachen ist
+    // (Kioskladen 13 -> 20 -> 19 -> 16, sonst 13 -> 20 -> 15). Die Schritt-ID bleibt 'sd<erstes Device>_3b'.
+    const kistenZurueck = () => {
+      if (T(20)) STEPS.push({id: 'sd' + sk + '_3b', nr: 20, t: titel(20), sub: st.name, ort: 1, soll: sollMin(20, 1)});
+      else STEPS.push({id: 'sd' + sk + '_3b', nr: '3b', t: titel(3), sub: st.name, ort: 1, soll: 0});
+    };
+    kistenZurueck();
+    // Kehren: im Kioskladen Nr. 19, sonst Nr. 15 (Outdoor). "ohne 15" heisst: kein Kehren.
+    const kehrNr = (st.kiosk && T(19)) ? 19 : 15;
+    if (ohne.indexOf(15) < 0 && ohne.indexOf(kehrNr) < 0) STEPS.push({id: 'sd' + sk + '_' + kehrNr, nr: kehrNr, t: titel(kehrNr), sub: st.name, soll: sollMin(kehrNr, 1)});
+    if (st.kiosk && ohne.indexOf(16) < 0) STEPS.push({id: 'sd' + sk + '_16', nr: 16, t: titel(16), sub: st.name, soll: sollMin(16, 1)});
+  });
+  // Sicherheitsnetz: Automaten, die in keiner Gruppe auftauchen, bekommen trotzdem ihren Block.
+  DATA.machines.forEach(m => {
+    if (seen[m.device]) return;
+    fahrtN++; STEPS.push({id: 'fd' + m.device, nr: 4, t: titel(4), sub: '\u2192 ' + m.label, fahrt: 1});
+    autoBlock(m.device);
+    if (T(20)) STEPS.push({id: 'o' + m.device + '_3b', nr: 20, t: titel(20), sub: m.label, ort: 1, soll: sollMin(20, 1)});
+    else STEPS.push({id: 'o' + m.device + '_3b', nr: '3b', t: titel(3), sub: m.label, ort: 1, soll: 0});
+  });
+  // Tages-Abweichungen aus den Tour-Daten: Tour endet am letzten Standort bzw. Abschluss-Punkte entfallen.
+  const ohneT = Array.isArray(P.ohne_tour) ? P.ohne_tour : [];
+  if (!P.ohne_rueck) { fahrtN++; STEPS.push({id: 'frueck', nr: 4, t: titel(4), sub: '\u2192 zur\u00fcck', fahrt: 1}); }
+  if (ohneT.indexOf(17) < 0) STEPS.push({id: 't17', nr: 17, t: titel(17), soll: sollMin(17, 1)});
+  // Seit Katalog v16: Kontrollen am Tourende direkt nach Nr. 17 (Nr. 25), nur wenn im Katalog-Blatt dort.
+  (Array.isArray(P.ende_kontr) ? P.ende_kontr : []).forEach(nr => {
+    if (typeof nr !== 'number' || !T(nr)) return;
+    STEPS.push({id: 't' + nr, nr, t: titel(nr), sub: 'Am Tourende', soll: sollMin(nr, 1)});
+  });
+  if (ohneT.indexOf(18) < 0) STEPS.push({id: 't18', nr: 18, t: titel(18), soll: sollMin(18, 1)});
+  if (state.step >= STEPS.length) state.step = 0;
+  // Wurde am selben Tag ein geaenderter Plan veroeffentlicht, kann eine gespeicherte
+  // Schritt-ID nicht mehr existieren -> Timer sauber loslassen, Auto-Start unten greift.
+  // Kennungen muessen eindeutig sein (sonst teilten sich zwei Schritte Haken und Zeit): eine
+  // unerwartete Dublette bekommt ein Suffix. Doppelte Automaten lehnt schon das Publish-Skript ab.
+  const STEP_IDS = {}; STEPS.forEach(s => { let id = s.id, n = 1; while (STEP_IDS[id]) id = s.id + '~' + (++n); s.id = id; STEP_IDS[id] = 1; });
+  // Migration alter Tagesstaende: An gebuendelten Laden-Standorten wandern Zeit und Status
+  // fruehrer Einzel-Schritte (a<dev>_<nr>) in den jeweiligen Buendel-Schritt.
+  (P.standorte || []).forEach((st, si) => {
+    [5, 6, 7, 8, 9, 11, 12, 14].forEach(nr => {
+      const sk = (st.devs || []).filter(d => M_BY_DEV[d] != null)[0];
+      const gid = 'sd' + sk + '_' + nr + 'g';
+      if (sk == null || !STEP_IDS[gid]) return;
+      const alt = (st.devs || []).map(d => 'a' + d + '_' + nr);
+      // Laeuft gerade ein alter Einzel-Schritt, dessen Laufzeit sichern und den Timer auf dem
+      // Buendel-Schritt weiterlaufen lassen (sonst ginge die Zeit seit state.seit verloren).
+      if (alt.indexOf(state.aktiv) >= 0 && !STEP_IDS[state.aktiv]) {
+        if (state.seit) state.zeit[state.aktiv] = (state.zeit[state.aktiv] || 0) + (Date.now() - state.seit) / 1000;
+        state.aktiv = gid; state.seit = Date.now();
+      }
+      // Auch der nur angezeigte (z. B. pausierte) alte Einzel-Schritt wandert auf den Buendel-Schritt.
+      if (alt.indexOf(state.cur) >= 0 && !STEP_IDS[state.cur]) state.cur = gid;
+      const hatStatus = alt.some(id => state.done[id] || state.skipd[id] || state.zeit[id]);
+      if (!hatStatus) return;
+      const alleErledigt = alt.every(id => state.done[id] || state.skipd[id]);
+      const alleUebersprungen = alt.every(id => state.skipd[id]);
+      let zeitSum = 0;
+      alt.forEach(id => {
+        if (state.zeit[id]) { zeitSum += state.zeit[id]; }
+        delete state.zeit[id]; delete state.done[id]; delete state.skipd[id];
+      });
+      if (zeitSum) state.zeit[gid] = (state.zeit[gid] || 0) + zeitSum;
+      if (alleErledigt && !state.done[gid] && !state.skipd[gid]) {
+        if (alleUebersprungen) state.skipd[gid] = 1; else state.done[gid] = 1;
+      }
+    });
+  });
+  let aktivVerwaist = false;
+  // Eintraege, zu denen es keinen Schritt (mehr) gibt - z. B. positionsabhaengige Kennungen
+  // aelterer Fassungen (s<Index>_<Nr>, f<n>) oder entfallene Schritte -, werden verworfen statt
+  // einem anderen Schritt zugeordnet. Gilt nur fuer Standort-/Fahrt-Kennungen; Automaten- und
+  // Tour-Schritte (a…, t…) behandelt die Buendel-Migration bzw. bleiben unberuehrt.
+  ['zeit', 'done', 'skipd'].forEach(feld => {
+    Object.keys(state[feld] || {}).forEach(id => {
+      if (/^[sf]/.test(id) && !STEP_IDS[id]) { delete state[feld][id]; aktivVerwaist = true; }
+    });
+  });
+  // Der verworfene Timer lief bis jetzt (seine Schrittzeit geht wie bisher verloren); fuer die
+  // Uhrzeiten gilt er als hier beendet - sonst saehe die Zeit seit dem letzten Stopp wie eine Luecke aus.
+  if (state.aktiv && !STEP_IDS[state.aktiv]) { if (state.seit) state.ende = Date.now(); state.aktiv = null; state.seit = null; aktivVerwaist = true; }
+  // Existiert die aktive Schritt-ID noch, den (index-basierten) state.step darauf
+  // ausrichten - neu eingefuegte Schritte verschieben sonst gespeicherte Indizes.
+  if (state.aktiv) {
+    const i = STEPS.findIndex(s => s.id === state.aktiv);
+    if (i >= 0) state.step = i;
+  }
+  // Kein laufender Schritt (z. B. Pause): den angezeigten Schritt ueber seine gespeicherte
+  // Kennung wiederfinden; gibt es ihn nicht mehr, am ersten offenen Schritt ankern.
+  // Ein pausierter Altstand ohne gespeicherte Kennung gilt ebenfalls als verwaist.
+  if (!state.aktiv && (state.cur || state.pausiert)) {
+    const i = state.cur ? STEPS.findIndex(s => s.id === state.cur) : -1;
+    if (i >= 0) state.step = i;
+    else { aktivVerwaist = true; const k = STEPS.findIndex(s => !state.done[s.id] && !state.skipd[s.id]); state.step = k >= 0 ? k : 0; }
+  }
+
+  // ---- Timer ----
+  const ist = id => (state.zeit[id] || 0) + (state.aktiv === id && state.seit ? (Date.now() - state.seit) / 1000 : 0);
+  const istGes = () => STEPS.reduce((a, s) => a + ist(s.id), 0);
+  const fahrtIst = () => STEPS.filter(s => s.fahrt).reduce((a, s) => a + ist(s.id), 0);
+  // Gesamt-Soll: feste Schritte je Vorkommen; Fahrten als Tour-Budget; Bedarfs-Schritte (ev)
+  // NICHT je Automat, sondern ueber die Mengen-Annahmen der Tour (todos/muenz).
+  const sollGesMin = STEPS.reduce((a, s) => a + ((s.ev || s.fahrt) ? 0 : (s.soll || 0)), 0)
+    + (P.fahrzeit || 0) + (P.muenz || 0) * sollMin(8, 1) + (P.todos || 0) * sollMin(9, 1);
+  function stopTimer() {
+    if (state.aktiv && state.seit) {
+      const t = Date.now();
+      state.zeit[state.aktiv] = (state.zeit[state.aktiv] || 0) + (t - state.seit) / 1000;
+      state.ende = t;
+    }
+    state.aktiv = null; state.seit = null;
+  }
+  // Pause: haelt den Schritt-Timer an, die Pausenzeit laeuft separat mit (fuers Protokoll).
+  function endePause() {
+    if (state.pausiert && state.pauseSeit) {
+      const t = Date.now();
+      state.pauseSum += (t - state.pauseSeit) / 1000;
+      state.pausen.push([state.pauseSeit, t]);
+    }
+    state.pausiert = 0; state.pauseSeit = null;
+  }
+  // Bei jedem NEUEN Start eines Schritt-Timers: Beginn einmalig setzen; lief seit dem letzten
+  // Stopp bzw. Pausenende mindestens 1 min weder ein Schritt noch eine Pause, ist das eine Luecke.
+  function zeitStart(t) {
+    if (state.beginn == null) state.beginn = t;
+    const pe = state.pausen.length ? state.pausen[state.pausen.length - 1][1] : 0;
+    const bis = Math.max(state.ende || 0, pe);
+    if (bis && t - bis >= 60000) state.luecken.push([bis, t]);
+  }
+  const pauseIst = () => (state.pauseSum || 0) + (state.pausiert && state.pauseSeit ? (Date.now() - state.pauseSeit) / 1000 : 0);
+  window.togglePause = () => {
+    // Eine fertige Tour laesst sich nicht (unsichtbar) pausieren - nur noch fortsetzen.
+    if (!state.pausiert && naechsterOffen(0) < 0) return;
+    if (state.pausiert) {
+      endePause();
+      const s = STEPS[state.step];
+      if (!state.done[s.id] && !state.skipd[s.id]) { state.aktiv = s.id; state.seit = Date.now(); zeitStart(state.seit); }
+    } else {
+      stopTimer();
+      state.pausiert = 1; state.pauseSeit = Date.now();
+    }
+    if (navigator.vibrate) navigator.vibrate(20);
+    save(); render();
+  };
+  function laufe(i) {
+    endePause();
+    stopTimer();
+    state.step = i;
+    const s = STEPS[i];
+    delete state.done[s.id]; delete state.skipd[s.id];
+    state.aktiv = s.id; state.seit = Date.now(); zeitStart(state.seit);
+    // Schritte ohne Positionsliste fuehren die Ablauf-Liste selbst mit (siehe render);
+    // beim Wechsel in einen Pack-/Befuell-Schritt geht es an den Seitenanfang zur Liste.
+    if (state.view !== 0) { state.view = 0; springTop = true; }
+    if (s.mode) springTop = true;
+    save(); render(); ansageSchritt();
+  }
+  const naechsterOffen = from => {
+    for (let i = from; i < STEPS.length; i++) if (!state.done[STEPS[i].id] && !state.skipd[STEPS[i].id]) return i;
+    for (let i = 0; i < from; i++) if (!state.done[STEPS[i].id] && !state.skipd[STEPS[i].id]) return i;
+    return -1;
+  };
+  window.springe = i => laufe(i);
+  window.stepZurueck = () => { if (state.step > 0) laufe(state.step - 1); };
+  const offenPack = () => DATA.machines.reduce((n, m) => n + m.items.filter(it => !st(k(m, it))).length, 0);
+  window.fertig = () => {
+    const s = STEPS[state.step];
+    if (s.mode === 'pack' && offenPack() > 0) return;
+    endePause(); stopTimer(); state.done[s.id] = 1;
+    if (navigator.vibrate) navigator.vibrate(30);
+    const n = naechsterOffen(state.step + 1);
+    if (n < 0) { state.aktiv = null; springTop = true; save(); render(); speak('Tour komplett. Stark!'); }
+    else laufe(n);
+  };
+  window.skipStep = () => {
+    const s = STEPS[state.step];
+    endePause(); stopTimer(); state.skipd[s.id] = 1;
+    const n = naechsterOffen(state.step + 1);
+    if (n < 0) { state.aktiv = null; springTop = true; save(); render(); }
+    else laufe(n);
+  };
+  // Automatischer Timer-Start beim Oeffnen (nicht waehrend einer Pause). Nach einer
+  // verwaisten Schritt-ID (Plan-Wechsel) ist der gespeicherte Index nicht verlaesslich
+  // -> dann immer am ersten offenen Schritt ankern.
+  if (!state.aktiv && !state.pausiert && naechsterOffen(0) >= 0) {
+    const first = (!aktivVerwaist && !state.done[STEPS[state.step].id] && !state.skipd[STEPS[state.step].id]) ? state.step : naechsterOffen(0);
+    state.step = first; state.aktiv = STEPS[first].id; state.seit = Date.now(); zeitStart(state.seit);
+  }
+
+  // ---- Positions-Mechanik (wie Packliste; Status 0 offen / 1 gepackt / 2 fehlt / 3 Teilmenge) ----
+  const k = (m, it) => m.device + '_' + it.id;
+  const selTxt = it => it.sel.join('+') || '\u2013';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const st = key => state.items[key] || 0;
+  const partOf = key => state.part[key] || 0;
+  const missQty = (m, it) => { const s = st(k(m, it)); return s === 2 ? it.qty : s === 3 ? Math.max(0, it.qty - partOf(k(m, it))) : 0; };
+  const missList = () => DATA.machines.flatMap((m, i) => m.items.filter(it => missQty(m, it) > 0).map(it => ({m, i, it, miss: missQty(m, it)})));
+  const offenList = () => DATA.machines.flatMap((m, i) => m.items.filter(it => !st(k(m, it))).map(it => ({m, i, it})));
+  let ui = {pickKey: null, pickVal: 0};
+  // Scroll-Verhalten: Nach dem Abhaken springt die Ansicht zum NAECHSTEN OFFENEN Punkt
+  // (#nextitem); bei sonstigen Korrekturen bleibt sie stehen; nur Schritt-, Kisten-
+  // oder Ansichtswechsel springen an den Seitenanfang.
+  let springTop = true, scrollZiel = null;
+  // Kopfhoehe fuer die stehende Schritt-Karte; auch bei Drehen/Groessenaenderung nachfuehren.
+  const setKopf = () => document.documentElement.style.setProperty('--kopf', ((document.querySelector('header') || {}).offsetHeight || 0) + 'px');
+  window.addEventListener('resize', setKopf);
+  function scrollNach(y0) {
+    if (springTop) { window.scrollTo(0, 0); springTop = false; scrollZiel = null; return; }
+    // Ablauf-Liste mitfuehren: der aktuelle Schritt steht direkt unter der (stehenden)
+    // Schritt-Karte, die Zeile davor bleibt als Orientierung sichtbar.
+    if (scrollZiel === 'cur') {
+      scrollZiel = null;
+      const el = document.querySelector('.srow.cur'), karte = document.querySelector('.stepcard');
+      if (el) {
+        const kopf = (document.querySelector('header') || {}).offsetHeight || 0;
+        const kh = karte ? karte.offsetHeight + 20 : 0;
+        window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - kopf - kh - 44));
+        return;
+      }
+    }
+    if (scrollZiel === 'next') {
+      scrollZiel = null;
+      const el = document.getElementById('nextitem');
+      if (el) {
+        const kopf = (document.querySelector('header') || {}).offsetHeight || 0;
+        window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - kopf - 8));
+        return;
+      }
+    }
+    scrollZiel = null;
+    window.scrollTo(0, y0);
+  }
+  // Kisten-/Automatenleiste: aktiven Reiter sichtbar halten (die Leiste wird je Render neu
+  // aufgebaut und stuende sonst wieder ganz links).
+  function leisteZentrieren() {
+    const tb = document.querySelector('.tabs');
+    const akt = tb && tb.querySelector('.tab.act');
+    if (tb && akt) tb.scrollLeft = Math.max(0, akt.offsetLeft - (tb.clientWidth - akt.offsetWidth) / 2);
+  }
+  // Ist die aktuelle Kiste im Pack-Schritt komplett, automatisch zur naechsten Kiste mit
+  // offenen Positionen wechseln (nach dem letzten Punkt geht direkt das naechste
+  // Produkt der naechsten Kiste auf).
+  function packWeiter() {
+    const s = STEPS[state.step];
+    if (!s || s.mode !== 'pack') return '';
+    const m = DATA.machines[state.tab];
+    if (!m || m.items.some(it => !st(k(m, it)))) return '';
+    for (let d = 1; d < DATA.machines.length; d++) {
+      const j = (state.tab + d) % DATA.machines.length;
+      if (DATA.machines[j].items.some(it => !st(k(DATA.machines[j], it)))) {
+        // Erst die erledigte Kiste abschliessen, dann die naechste ansagen.
+        const alt = state.tab;
+        state.tab = j;
+        return 'Kiste ' + (alt + 1) + ' fertig. Kiste ' + (j + 1) + '. ';
+      }
+    }
+    return '';
+  }
+  window.mark = (key, val) => {
+    const prev = st(key), prevPart = state.part[key];
+    ui.pickKey = null;
+    let ansage = '';
+    if (val === 0) { delete state.items[key]; delete state.part[key]; }
+    else { state.items[key] = val; if (val !== 3) delete state.part[key]; scrollZiel = 'next'; ansage = packWeiter(); }
+    state.hist.push({key, prev, prevPart});
+    if (state.hist.length > 200) state.hist.shift();
+    render();
+    if (navigator.vibrate) navigator.vibrate(val === 2 ? [40,60,40] : val === 3 ? [30,40,30] : 30);
+    ansageItem((val === 2 ? 'Als fehlend markiert. ' : val === 3 ? 'Teilmenge gebucht. ' : '') + ansage);
+  };
+  window.markPart = (key, n) => {
+    const prev = st(key), prevPart = state.part[key];
+    ui.pickKey = null;
+    state.items[key] = 3; state.part[key] = n;
+    scrollZiel = 'next';
+    const ansage = packWeiter();
+    state.hist.push({key, prev, prevPart});
+    if (state.hist.length > 200) state.hist.shift();
+    render();
+    if (navigator.vibrate) navigator.vibrate([30,40,30]);
+    ansageItem('Teilmenge gebucht. ' + ansage);
+  };
+  window.startPart = (key, qty) => { ui.pickKey = key; ui.pickVal = qty > 1 ? qty - 1 : 0; render(); };
+  window.pickAdj = (delta, qty) => { ui.pickVal = Math.max(0, Math.min(qty, ui.pickVal + delta)); render(); };
+  window.pickSet = (el, qty) => { ui.pickVal = pickLesen(el, qty); };
+  window.pickCancel = () => { ui.pickKey = null; render(); };
+  window.pickOk = (key, qty) => { const v = ui.pickVal; if (v >= qty) mark(key, 1); else if (v <= 0) mark(key, 2); else markPart(key, v); };
+  window.undo = () => {
+    const a = state.hist.pop();
+    if (!a) return;
+    ui.pickKey = null;
+    if (a.prev === 0) delete state.items[a.key]; else state.items[a.key] = a.prev;
+    if (a.prevPart == null) delete state.part[a.key]; else state.part[a.key] = a.prevPart;
+    // Zurueck zur Kiste der zurueckgenommenen Position (falls der Autowechsel schon weiter ist).
+    const s = STEPS[state.step];
+    if (s && s.mode === 'pack') {
+      const mi = DATA.machines.findIndex(m => String(a.key).indexOf(m.device + '_') === 0);
+      if (mi >= 0) state.tab = mi;
+    }
+    render();
+    if (navigator.vibrate) navigator.vibrate(15);
+  };
+  window.go = i => { state.tab = i; ui.pickKey = null; springTop = true; render(); ansageItem(); };
+  window.zeigeView = v => { state.view = v; springTop = true; save(); render(); };
+
+  // ---- Formatierung ----
+  const fmtM = x => (Math.round(x * 10) / 10).toLocaleString('de-DE', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const fmtClock = sec => {
+    sec = Math.max(0, Math.floor(sec));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s2 = sec % 60;
+    const p = n => (n < 10 ? '0' : '') + n;
+    return (h ? h + ':' + p(m) : m) + ':' + p(s2);
+  };
+  const tmrKlasse = s => {
+    if (s.fahrt) {
+      const b = P.fahrzeit || 0;
+      if (!b) return 'tmr';
+      const m = fahrtIst() / 60;
+      if (m > b * (1 + pufVon(4))) return 'tmr o';
+      if (m > b) return 'tmr w';
+      return 'tmr';
+    }
+    // Bedarfs-Schritt mit bekannter Zahl offener Aufgaben: Soll = Anzahl x Soll je Ereignis.
+    const es = (s.ev && typeof s.bn === 'number') ? s.soll * s.bn : s.soll;
+    if (!es) return 'tmr';
+    const m = ist(s.id) / 60;
+    if (m > es * (1 + pufVon(s.nr))) return 'tmr o';
+    if (m > es) return 'tmr w';
+    return 'tmr';
+  };
+
+  function row(m, it, cls, boxTxt, withX, qtyHtml, sub) {
+    const key = k(m, it);
+    const x = withX ? `<button class="xbtn" onclick="event.stopPropagation();mark('${key}',2)">\u2717 fehlt</button>` : '';
+    const subH = sub ? `<span class="psub">${esc(sub)}</span>` : '';
+    const q = qtyHtml != null ? qtyHtml : ('\u00d7 ' + it.qty);
+    return `<li class="${cls}" onclick="mark('${key}',${cls ? 0 : 1})"><span class="box">${boxTxt}</span><span class="sel">${selTxt(it)}</span><span class="nm">${esc(it.name)}<span class="art">${esc(it.art)}</span>${subH}</span>${x}<span class="qty">${q}</span></li>`;
+  }
+  function partPicker(it, key) {
+    const v = ui.pickVal, mv = it.qty - v;
+    return `<div class="partpick">
+      <div class="pq">Wie viele <b>tats\u00e4chlich</b>? (Bedarf ${it.qty}) \u00b7 Zahl antippen = eintippen</div>
+      <div class="pickrow"><button class="stepbtn" id="pickminus" ${v <= 0 ? 'disabled' : ''} onclick="pickAdj(-1,${it.qty})">\u2212</button>${pickFeld(v, key, it.qty)}<button class="stepbtn" id="pickplus" ${v >= it.qty ? 'disabled' : ''} onclick="pickAdj(1,${it.qty})">+</button></div>
+      <div class="pickmiss" id="pickmiss">${mv > 0 ? ('\u26a0 ' + mv + ' fehlt \u2013 wird gemeldet') : '\u2705 alles vorhanden'}</div>
+      <div class="pickact"><button class="pickok" onclick="pickOk('${key}',${it.qty})">\u2713 \u00dcbernehmen</button><button class="pickcancel" onclick="pickCancel()">Abbrechen</button></div>
+    </div>`;
+  }
+
+  // ---- Renderer ----
+  function timerStreifen(s) {
+    const sollTxt = s.fahrt
+      ? `Fahrzeit gesamt<br><b>${fmtM(fahrtIst() / 60)}</b> / ${fmtM(P.fahrzeit || 0)} min`
+      : (s.soll ? (s.ev ? (typeof s.bn === 'number'
+            ? (s.bn > 0 ? `${Number.isInteger(s.bn) ? s.bn : fmtM(s.bn)} offen \u00b7 Soll<br><b>${fmtM(s.soll * s.bn)} min</b>` : `Nichts offen<br><b>\u00fcberspringen</b>`)
+            : (NE ? `ToDos nicht erfasst<br><b>ohne Soll</b>` : `Soll je Ereignis<br><b>${fmtM(s.soll)} min</b>`)) : `Soll<br><b>${fmtM(s.soll)} min</b>`) : '');
+    const pauseH = state.pausiert
+      ? `<div class="pausenote" id="pausenote">\u23f8 PAUSE \u2013 Timer angehalten (${fmtM(pauseIst() / 60)} min) \u00b7 \u25b6 zum Weitermachen</div>`
+      : '';
+    return `<div class="tmrrow"><span class="${tmrKlasse(s)}" id="tmr">${fmtClock(ist(s.id))}</span><span class="soll">${sollTxt}</span></div>${pauseH}`;
+  }
+  function packUI(h) {
+    const FEHLTN = DATA.machines.length;
+    if (state.tab >= FEHLTN) state.tab = 0;
+    h += '<div class="tabs">' + DATA.machines.map((mm, i) => {
+      const r = mm.items.filter(it => !st(k(mm, it))).length;
+      const rStk = mm.items.reduce((a, it) => a + (st(k(mm, it)) ? 0 : it.qty), 0);
+      const cls = 'tab' + (i === state.tab ? ' act' : '') + (r === 0 ? ' done' : '');
+      return `<div class="${cls}" onclick="go(${i})">${i + 1}\u00b7${esc(mm.label)}${r === 0 ? ' \u2713' : ' (' + rStk + ' Stk.)'}</div>`;
+    }).join('') + '</div>';
+    const m = DATA.machines[state.tab];
+    const open = m.items.filter(it => !st(k(m, it)));
+    const miss = m.items.filter(it => st(k(m, it)) === 2);
+    const partial = m.items.filter(it => st(k(m, it)) === 3);
+    const done = m.items.filter(it => st(k(m, it)) === 1);
+    if (open.length) {
+      const it = open[0], key = k(m, it);
+      h += `<div class="now" id="nextitem">
+        <div class="mhead"><span class="kbadge">Kiste ${state.tab + 1}</span><span class="mname">${esc(m.label)}</span></div>
+        <div class="lbl">JETZT PACKEN</div>
+        <div class="nowrow"><span class="nowsel">${selTxt(it)}</span>
+        <div class="nowrest"><div class="nowtxt"><div class="nowname">${esc(it.name)}</div><div class="nowart">${esc(it.art)}</div></div><span class="nowqty">\u00d7 ${it.qty}</span></div></div>`;
+      if (ui.pickKey === key) h += partPicker(it, key);
+      else h += `<div class="btnrow"><button class="nowbtn" onclick="mark('${key}',1)">\u2713 Gepackt</button><button class="partbtn" onclick="startPart('${key}',${it.qty})">\u2248 Teilmenge</button><button class="missbtn" onclick="mark('${key}',2)">\u2717 Nicht vorr\u00e4tig</button></div>`;
+      h += `</div>`;
+    } else {
+      const fehltN = miss.length + partial.length;
+      h += fehltN
+        ? `<div class="alldone w">\u26a0 Kiste ${state.tab + 1} fertig \u2013 ${fehltN} Position(en) mit Fehlmenge (siehe \u201eFehlt\u201c)</div>`
+        : `<div class="alldone">\u2705 Kiste ${state.tab + 1} \u201e${esc(m.label)}\u201c komplett!</div>`;
+    }
+    if (open.length > 1)
+      h += '<h3>Noch offen</h3><ul>' + open.slice(1).map(it => row(m, it, '', '', true)).join('') + '</ul>';
+    if (partial.length)
+      h += '<h3 class="warn">Teilweise gepackt</h3><ul>' + partial.map(it => row(m, it, 'miss', '\u00bd', false, '\u00d7 ' + missQty(m, it), partOf(k(m, it)) + ' gepackt \u00b7 Rest fehlt')).join('') + '</ul>';
+    if (miss.length)
+      h += '<h3 class="warn">Nicht vorr\u00e4tig</h3><ul>' + miss.map(it => row(m, it, 'miss', '!', false)).join('') + '</ul>';
+    if (done.length)
+      h += '<h3>Gepackt</h3><ul>' + done.map(it => row(m, it, 'done', '\u2713', false)).join('') + '</ul>';
+    return h;
+  }
+  function fillUI(h, s) {
+    const m = DATA.machines[s.mi];
+    h += `<div class="fillhint">Alles rein wie gepackt. Passt etwas <b>nicht rein</b> oder stimmt der Bestand nicht? Direkt hier korrigieren: \u2248 = Teilmenge, \u2717 = fehlt komplett \u2013 die Abweichung landet in der Fehlt-Meldung und der Bestand wird korrigiert.</div>`;
+    let nextFrei = true;
+    h += '<ul>' + m.items.map(it => {
+      const key = k(m, it), s2 = st(key);
+      if (ui.pickKey === key) return `<li style="display:block">${partPicker(it, key)}</li>`;
+      if (s2 === 2) return row(m, it, 'miss', '!', false);
+      if (s2 === 3) return row(m, it, 'miss', '\u00bd', false, '\u00d7 ' + missQty(m, it), partOf(key) + ' \u00b7 Rest fehlt');
+      const btns = `<button class="xbtn" onclick="event.stopPropagation();startPart('${key}',${it.qty})">\u2248</button><button class="xbtn" onclick="event.stopPropagation();mark('${key}',2)">\u2717</button>`;
+      const cls = s2 === 1 ? 'done' : '';
+      const idH = (s2 === 0 && nextFrei) ? ' id="nextitem"' : '';
+      if (s2 === 0 && nextFrei) nextFrei = false;
+      return `<li class="${cls}"${idH} onclick="mark('${key}',${s2 ? 0 : 1})"><span class="box">${s2 === 1 ? '\u2713' : ''}</span><span class="sel">${selTxt(it)}</span><span class="nm">${esc(it.name)}<span class="art">${esc(it.art)}</span></span>${btns}<span class="qty">\u00d7 ${it.qty}</span></li>`;
+    }).join('') + '</ul>';
+    return h;
+  }
+  function ablaufListe(h) {
+    let grp = null;
+    h += '<h3>Ablauf</h3><div class="steps">';
+    STEPS.forEach((s, i) => {
+      const g = s.dev != null ? s.sub : ((s.ort || (s.nr >= 13 && s.nr <= 16) || s.nr === 19) ? s.sub : (s.fahrt ? null : 'Lager'));
+      if (g !== grp && g !== null) { h += `</div><div class="sgroup">${esc(g)}</div><div class="steps">`; grp = g; }
+      const sec = ist(s.id);
+      const cls = 'srow' + (i === state.step ? ' cur' : '') + (state.done[s.id] ? ' ok' : '') + (state.skipd[s.id] ? ' sk' : '');
+      // Bedarfs-Schritte mit bekannter Zahl offener Aufgaben: Soll = Anzahl x Soll je Ereignis.
+      const bnZ = s.ev && typeof s.bn === 'number';
+      const sollAnz = bnZ ? s.soll * s.bn : s.soll;
+      const zeit = sec >= 1 ? fmtClock(sec) : (sollAnz ? '~' + fmtM(sollAnz) + "'" : (bnZ ? '\u2013' : ''));
+      h += `<div class="${cls}" onclick="springe(${i})"><span class="snr">${s.nr}</span><span class="snm">${esc(s.t)}${s.dev == null && s.sub ? '<small>' + esc(s.sub) + '</small>' : ''}</span><span class="szeit">${zeit}</span></div>`;
+    });
+    h += '</div>';
+    h += '<button class="report z" onclick="reportZeit()">\u23f1 Zeit-Protokoll senden</button>';
+    return h;
+  }
+
+  // Zeit-Uebersicht je Punkt: Ist, Soll ohne Puffer, Soll mit Puffer (Selbstkontrolle).
+  function zeitZeilen() {
+    const zeilen = [];
+    // Obergrenze = hoechste Nummer der Tour-Daten (mindestens 20), damit neue Nummern nie fehlen.
+    const nrMax = Object.keys(P.taet || {}).reduce((a, k) => { const n = parseInt(k, 10); return (isFinite(n) && n > a) ? n : a; }, 20);
+    for (let nr = 1; nr <= nrMax; nr++) {
+      const t = T(nr); if (!t) continue;
+      const steps = STEPS.filter(s => s.nr === nr);
+      if (!steps.length) continue;
+      const istM = steps.reduce((a, s) => a + ist(s.id), 0) / 60;
+      let soll;
+      if (nr === 4) soll = P.fahrzeit || 0;
+      else if (nr === 8) soll = (P.muenz || 0) * sollMin(8, 1);
+      else if (nr === 9) soll = (P.todos || 0) * sollMin(9, 1);
+      else soll = steps.reduce((a, s) => a + (s.soll || 0), 0);
+      zeilen.push({nr, name: titel(nr), anz: steps.length, ist: istM,
+                   soll, mp: soll * (1 + pufVon(nr)), annahme: (nr === 8 || nr === 9),
+                   ohneSoll: NE && (nr === 2 || nr === 8 || nr === 9)});
+    }
+    // Feste Kontroll-Schritte ohne Soll (String-Nr., z. B. "3a"/"3b") aggregiert einreihen.
+    const extra = {};
+    STEPS.forEach(s => {
+      if (typeof s.nr !== 'string') return;
+      if (!extra[s.nr]) extra[s.nr] = {nr: s.nr, name: s.t, anz: 0, ist: 0, soll: 0, mp: 0, annahme: false, ohneSoll: true};
+      extra[s.nr].anz++;
+      extra[s.nr].ist += ist(s.id) / 60;
+    });
+    Object.keys(extra).sort().forEach(k => {
+      const zeile = extra[k];
+      const pos = zeilen.findIndex(z => typeof z.nr === 'number' && z.nr > parseInt(zeile.nr, 10));
+      if (pos < 0) zeilen.push(zeile); else zeilen.splice(pos, 0, zeile);
+    });
+    return zeilen;
+  }
+  function zeitUebersicht() {
+    const zeilen = zeitZeilen();
+    const sollOhne = zeilen.reduce((a, z) => a + z.soll, 0);
+    const sollMit = zeilen.reduce((a, z) => a + z.mp, 0);
+    const istM = istGes() / 60;
+    const istKl = m => m > sollMit ? 'istover' : m > sollOhne ? 'istwarn' : 'istok';
+    let h = '<h3>Zeit-\u00dcbersicht \u2013 Selbstkontrolle</h3><div class="steps">';
+    h += `<div class="srow kopf"><span class="snr"></span><span class="snm">T\u00e4tigkeit</span><span class="z3">Ist</span><span class="z3">Soll</span><span class="z3">+Puffer</span></div>`;
+    for (const z of zeilen) {
+      const kl = z.ohneSoll ? (z.ist > 0 ? 'istok' : '') : (z.ist > z.mp ? 'istover' : z.ist > z.soll ? 'istwarn' : (z.ist > 0 ? 'istok' : ''));
+      h += `<div class="srow"><span class="snr">${z.nr}</span><span class="snm">${esc(z.name)}${z.annahme ? (BD ? '<small>Soll = offene Aufgaben heute</small>' : NE ? '<small>ToDos nicht erfasst \u2013 Soll 0</small>' : '<small>Soll = Tour-Annahme</small>') : (z.anz > 1 ? '<small>' + z.anz + ' Schritte</small>' : '')}</span>` +
+        `<span class="z3 ${kl}">${fmtM(z.ist)}</span><span class="z3">${z.ohneSoll ? '\u2013' : fmtM(z.soll)}</span><span class="z3">${z.ohneSoll ? '\u2013' : fmtM(z.mp)}</span></div>`;
+    }
+    h += `<div class="srow summe"><span class="snr">\u03a3</span><span class="snm">GESAMT (min)</span>` +
+      `<span class="z3 ${istKl(istM)}">${fmtM(istM)}</span><span class="z3">${fmtM(sollOhne)}</span><span class="z3">${fmtM(sollMit)}</span></div>`;
+    h += `<div class="srow"><span class="snr">\u23f8</span><span class="snm">Pausen<small>laufen separat, z\u00e4hlen nicht ins Ist</small></span>` +
+      `<span class="z3">${fmtM(pauseIst() / 60)}</span><span class="z3">\u2013</span><span class="z3">\u2013</span></div>`;
+    h += '</div>';
+    h += '<div class="hint">Ist gr\u00fcn = im Soll \u00b7 gelb = \u00fcber Soll \u00b7 rot = \u00fcber Soll + Puffer. Soll = Sollzeit je T\u00e4tigkeit \u00d7 heutige Mengen; Nr. 4 = Fahrzeit-Budget der Tour; Nr. 8/9 ' + (BD ? 'nach den heute offenen Aufgaben' : NE ? 'mit 0 (offene Aufgaben heute nicht erfasst)' : 'nach Tour-Annahme') + '.</div>';
+    h += '<button class="report z" onclick="reportZeit()">\u23f1 Zeit-Protokoll senden</button>';
+    return h;
+  }
+
+  // ---- Punkte (Selbstkontrolle; reine Anzeige auf dem Geraet) ----
+  // Bewertet werden nur Pflicht-Schritte (ueberspringbare zaehlen nicht). Stueck zaehlen,
+  // sobald die Position bearbeitet ist - egal ob gepackt, Teilmenge oder als fehlend
+  // gemeldet -, damit ehrliches Melden keine Punkte kostet.
+  const PKT = {soll: 10, puffer: 5, fahrt: 20, schritt: 2, tour: 50, meld: 25};
+  // Stand, zu dem gemeldet wurde: aendert sich danach etwas (andere Fehlmengen, weitere
+  // Schritte), gilt die Meldung nicht mehr als aktuell und muss erneut gesendet werden.
+  // Signaturen = alles, was im jeweiligen Bericht steht (sonst bliebe "gesendet" nach einer Aenderung
+  // stehen): Fehlt und Zeit = Pruefsumme ueber den vollstaendigen Berichtstext (Fehlt: Fehlpositionen
+  // und Liste der nicht abgehakten Positionen; Zeit: kompletter Zeit-Protokoll-Text).
+  const textSig = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return 'v2-' + h.toString(16) + '-' + t.length; };
+  const fehltSig = () => textSig(fehltText(DATA, missList(), offenList()));
+  const zeitSig = () => textSig(zeitBericht());
+  function punkte() {
+    const pflicht = STEPS.filter(s => !s.skip);
+    const zeitS = pflicht.filter(s => !s.fahrt && s.soll > 0);
+    let zeit = 0, imSoll = 0, imPuffer = 0;
+    zeitS.forEach(s => {
+      if (!state.done[s.id]) return;
+      const m = ist(s.id) / 60;
+      if (m <= s.soll) { zeit += PKT.soll; imSoll++; }
+      else if (m <= s.soll * (1 + pufVon(s.nr))) { zeit += PKT.puffer; imPuffer++; }
+    });
+    const rows = [{t: 'Zeit im Soll', sub: imSoll + ' im Soll \u00b7 ' + imPuffer + ' im Puffer \u00b7 ' + zeitS.length + ' Schritte', p: zeit, max: zeitS.length * PKT.soll}];
+    const fahrten = STEPS.filter(s => s.fahrt);
+    if (fahrten.length && (P.fahrzeit || 0) > 0) {
+      const alle = fahrten.every(s => state.done[s.id]);
+      const ok = alle && fahrtIst() / 60 <= P.fahrzeit;
+      rows.push({t: 'Fahrzeit im Budget', sub: alle ? (fmtM(fahrtIst() / 60) + ' / ' + fmtM(P.fahrzeit) + ' min') : 'z\u00e4hlt nach der letzten Fahrt', p: ok ? PKT.fahrt : 0, max: PKT.fahrt});
+    }
+    const stk = DATA.machines.reduce((n, m) => n + m.items.reduce((a, it) => a + (st(k(m, it)) ? it.qty : 0), 0), 0);
+    rows.push({t: 'Bearbeitete St\u00fcck', sub: stk + ' von ' + stkGes, p: stk, max: stkGes});
+    const erledigt = pflicht.filter(s => state.done[s.id]).length;
+    rows.push({t: 'Erledigte Schritte', sub: erledigt + ' von ' + pflicht.length, p: erledigt * PKT.schritt, max: pflicht.length * PKT.schritt});
+    const tourFertig = naechsterOffen(0) < 0;
+    rows.push({t: 'Tour komplett', sub: tourFertig ? 'geschafft' : 'noch offen', p: tourFertig ? PKT.tour : 0, max: PKT.tour});
+    const fehltN = missList().length;
+    const fehltOk = fehltN ? state.meld.fehlt === fehltSig() : tourFertig;
+    rows.push({t: 'Fehlt-Liste gemeldet', sub: fehltN ? (fehltOk ? 'gesendet' : (state.meld.fehlt ? 'ge\u00e4ndert \u2013 erneut senden (' : 'noch senden (') + fehltN + ')') : (tourFertig ? 'nichts fehlt' : 'z\u00e4hlt am Tour-Ende'), p: fehltOk ? PKT.meld : 0, max: PKT.meld});
+    const zeitOk = !!state.meld.zeit && state.meld.zeit === zeitSig();
+    rows.push({t: 'Zeit-Protokoll gesendet', sub: zeitOk ? 'gesendet' : (state.meld.zeit ? 'Stand ge\u00e4ndert \u2013 erneut senden' : 'noch senden'), p: zeitOk ? PKT.meld : 0, max: PKT.meld});
+    return {rows, sum: rows.reduce((a, r) => a + r.p, 0), max: rows.reduce((a, r) => a + r.max, 0)};
+  }
+  // Senden-Ansicht (state.view = 4): beide Meldungen an einer festen, gut sichtbaren Stelle.
+  // Senden geht jederzeit - auch mit offenen Schritten/Positionen (stehen im Bericht als "offen").
+  function sendenAnsicht() {
+    const mo = state.mailOffen;
+    const frage = mo ? `<div class="sendinfo frage">\u2709 Hast du die E-Mail <b>${mo.art === 'fehlt' ? 'Fehlt-Liste' : 'Zeit-Protokoll'}</b> abgeschickt?` +
+      '<div class="fragebtn"><button class="report" onclick="mailBestaetigt(true)">\u2713 Ja, abgeschickt</button><button class="report z" onclick="mailBestaetigt(false)">Nein</button></div></div>' : '';
+    const ml = missList(), mc = ml.length, an = meldeAdresse(DATA);
+    const offenS = STEPS.filter(s => !state.done[s.id] && !state.skipd[s.id]).length, offenP = offenPack();
+    const fehltOk = mc && state.meld.fehlt === fehltSig();
+    const zeitOk = !!state.meld.zeit && state.meld.zeit === zeitSig();
+    const alt = fn => an ? `<button class="altlink" onclick="${fn}(true)">andere App \u2026</button>` : '';
+    const stand = (ok, alt0) => ok ? '<span class="ok">\u2713 gesendet</span>' : (alt0 ? 'ge\u00e4ndert \u2013 bitte erneut senden' : 'noch nicht gesendet');
+    let h = '<h3>Listen senden</h3>' + frage;
+    h += `<div class="sendinfo">${sendeHinweis(DATA)}<br><br>Senden geht <b>jederzeit</b> \u2013 auch wenn noch nicht alles abgehakt ist.` +
+      (offenS ? ` Gerade offen: <b>${offenS} Schritt${offenS === 1 ? '' : 'e'}</b>${offenP ? ` und <b>${offenP} Position${offenP === 1 ? '' : 'en'}</b>` : ''} \u2013 steht im Bericht als \u201eoffen\u201c.` : '') + '</div>';
+    if (mc) {
+      h += `<button class="report" onclick="reportFehlt()"${mo ? ' disabled' : ''}>\u26a0 Fehlt-Liste senden (${mc})</button>`;
+      h += `<div class="sendst"><span>${stand(fehltOk, state.meld.fehlt)}</span>${mo ? '' : alt('reportFehlt')}</div>`;
+    } else {
+      h += '<div class="sendinfo">\u2705 Nichts als fehlend markiert \u2013 keine Fehlt-Liste n\u00f6tig.</div>';
+    }
+    h += `<button class="report z" onclick="reportZeit()"${mo ? ' disabled' : ''}>\u23f1 Zeit-Protokoll senden</button>`;
+    h += `<div class="sendst"><span>${stand(zeitOk, state.meld.zeit)}</span>${mo ? '' : alt('reportZeit')}</div>`;
+    return h;
+  }
+  function punkteAnsicht() {
+    const pt = punkte();
+    let h = `<div class="alldone">\u2605 ${pt.sum} Punkte<div class="pktmax">von ${pt.max} m\u00f6glichen</div></div><div class="steps">`;
+    for (const r of pt.rows)
+      h += `<div class="srow pkt"><span class="snm">${esc(r.t)}<small>${esc(r.sub || '')}</small></span><span class="z3 ${r.max > 0 && r.p >= r.max ? 'istok' : ''}">${r.p} / ${r.max}</span></div>`;
+    h += '</div>';
+    h += `<div class="hint">Die Punkte sind eine Spielwertung zur Selbstkontrolle. Je Schritt im Soll ${PKT.soll} Punkte, im Puffer ${PKT.puffer}. Fahrzeit im Budget ${PKT.fahrt}. Je bearbeitetem St\u00fcck 1 Punkt \u2013 auch wenn etwas fehlt und gemeldet wird. Je erledigtem Schritt ${PKT.schritt}, Tour komplett ${PKT.tour}, Fehlt-Liste und Zeit-Protokoll je ${PKT.meld}. \u00dcberspringbare Schritte z\u00e4hlen nicht.</div>`;
+    return h;
+  }
+
+  // Punktgewinn sofort sichtbar machen: "+N" ploppt auf, der Reiter huepft kurz.
+  // Beim Laden (pktAlt === null) und bei Ruecknahmen erscheint nichts.
+  let pktAlt = null;
+  function pktPop(plus, summe) {
+    const alt = document.getElementById('pktpop');
+    if (alt) alt.remove();
+    document.querySelectorAll('.pktteil').forEach(x => x.remove());
+    const gross = plus >= 10, riesig = plus >= 50;
+    const el = document.createElement('div');
+    el.id = 'pktpop';
+    if (gross) el.className = 'gross';
+    el.textContent = (riesig ? '\ud83c\udf89 ' : '') + '+' + plus + ' \u2605';
+    const sm = document.createElement('small');
+    sm.textContent = summe + ' Punkte';
+    el.appendChild(sm);
+    el.addEventListener('animationend', () => el.remove());
+    document.body.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.remove(); }, 1600);
+    // Sternen-Regen ab einem groesseren Gewinn (Schritt geschafft), gross am Tour-Ende.
+    const n = riesig ? 18 : gross ? 9 : 0;
+    const zeichen = ['\u2605', '\u2728', '\u2b50', '\ud83c\udf89'];
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement('span');
+      p.className = 'pktteil';
+      p.textContent = zeichen[i % zeichen.length];
+      const w = 2 * Math.PI * i / n + Math.random() * 0.5, d = (riesig ? 70 : 45) + Math.random() * 50;
+      p.style.setProperty('--dx', Math.round(Math.cos(w) * d) + 'px');
+      p.style.setProperty('--dy', Math.round(Math.sin(w) * d - 20) + 'px');
+      p.style.setProperty('--rot', Math.round(Math.random() * 360 - 180) + 'deg');
+      p.style.color = '#ffd54a';
+      p.addEventListener('animationend', () => p.remove());
+      document.body.appendChild(p);
+      setTimeout(() => { if (p.parentNode) p.remove(); }, 1500);
+    }
+    pktTon(gross, riesig);
+  }
+  // Kurzer Belohnungston - nur wenn die Sprachausgabe (Lautsprecher) eingeschaltet ist.
+  let tonCtx = null;
+  function pktTon(gross, riesig) {
+    if (!voiceOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      tonCtx = tonCtx || new AC();
+      if (tonCtx.state === 'suspended') tonCtx.resume();
+      const t0 = tonCtx.currentTime;
+      const noten = riesig ? [523, 659, 784, 1047, 1319] : gross ? [659, 880, 1319] : [988, 1319];
+      noten.forEach((f, i) => {
+        const o = tonCtx.createOscillator(), g = tonCtx.createGain(), t = t0 + i * 0.085;
+        o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+        o.connect(g); g.connect(tonCtx.destination);
+        o.start(t); o.stop(t + 0.26);
+      });
+    } catch(e) {}
+  }
+
+  function render() {
+    const y0 = window.scrollY || 0;
+    const mc = missList().length;
+    const pktJetzt = punkte().sum;
+    const pktPlus = (pktAlt !== null && pktJetzt > pktAlt) ? pktJetzt - pktAlt : 0;
+    pktAlt = pktJetzt;
+    if (pktPlus) pktPop(pktPlus, pktJetzt);
+    document.getElementById('navzone').innerHTML =
+      `<div class="navtabs"><div class="navtab${state.view === 0 ? ' act' : ''}" onclick="zeigeView(0)">Ablauf</div>` +
+      `<div class="navtab${state.view === 2 ? ' act' : ''}" onclick="zeigeView(2)">\u23f1 Zeit</div>` +
+      `<div class="navtab pkt${state.view === 3 ? ' act' : ''}${pktPlus ? ' neu' : ''}" onclick="zeigeView(3)">\u2605 ${pktJetzt}</div>` +
+      `<div class="navtab warn${state.view === 1 ? ' act' : ''}" onclick="zeigeView(1)">\u26a0 Fehlt (${mc})</div>` +
+      `<div class="navtab send${state.view === 4 ? ' act' : ''}" onclick="zeigeView(4)">\ud83d\udce4 Senden</div></div>`;
+    const stkGep = DATA.machines.reduce((n, m) => n + m.items.reduce((a, it) => { const s2 = st(k(m, it)); return a + (s2 === 1 ? it.qty : s2 === 3 ? Math.min(partOf(k(m, it)), it.qty) : 0); }, 0), 0);
+    const stkFehlt = missList().reduce((a, e) => a + e.miss, 0);
+    document.getElementById('prog').innerHTML = `<b>${stkGep}</b> / ${stkGes} St\u00fcck${stkFehlt ? ` \u00b7 <i>${stkFehlt} \u26a0</i>` : ''}`;
+    document.getElementById('zeitges').innerHTML = `${state.pausiert ? '\u23f8 ' : '\u23f1 '}<b>${fmtM(istGes() / 60)}</b> / ${fmtM(sollGesMin)} min`;
+    const doneN = STEPS.filter(s => state.done[s.id] || state.skipd[s.id]).length;
+    document.getElementById('bar').style.width = (doneN / STEPS.length * 100) + '%';
+
+    let h = '';
+    if (state.view === 1) {
+      const ml = missList();
+      h += '<h3 class="warn">Fehlmengen \u2013 bitte melden</h3>';
+      if (ml.length) {
+        let lastI = -1;
+        for (const e of ml) {
+          if (e.i !== lastI) { if (lastI >= 0) h += '</ul>'; h += `<div class="mgroup">Kiste ${e.i + 1} \u00b7 ${esc(e.m.label)} <span class="dev">#${esc(e.m.device)}</span></div><ul>`; lastI = e.i; }
+          const s2 = st(k(e.m, e.it));
+          h += row(e.m, e.it, 'miss', s2 === 3 ? '\u00bd' : '!', false, '\u00d7 ' + e.miss, s2 === 3 ? (partOf(k(e.m, e.it)) + ' gepackt \u00b7 Rest fehlt') : '');
+        }
+        h += '</ul><button class="report" onclick="reportFehlt()">\ud83d\udce4 Fehlt-Liste senden</button>';
+        h += '<div class="hint">' + sendeHinweis(DATA) + ' Antippen macht eine Markierung r\u00fcckg\u00e4ngig.</div>';
+      } else {
+        h += '<div class="alldone">\u2705 Nichts fehlt!</div>';
+      }
+      document.getElementById('main').innerHTML = h;
+      document.getElementById('botbar').innerHTML = `<button class="stepback" onclick="zeigeView(0)">\u2039 Ablauf</button><div class="nx"><div class="lbl">FEHLT-\u00dcBERSICHT</div></div>`;
+      save(); scrollNach(y0);
+      return;
+    }
+    if (state.view === 2) {
+      document.getElementById('main').innerHTML = zeitUebersicht();
+      document.getElementById('botbar').innerHTML = `<button class="stepback" onclick="zeigeView(0)">\u2039 Ablauf</button><div class="nx"><div class="lbl">ZEIT-\u00dcBERSICHT</div></div>`;
+      save(); scrollNach(y0);
+      return;
+    }
+    if (state.view === 3) {
+      document.getElementById('main').innerHTML = punkteAnsicht();
+      document.getElementById('botbar').innerHTML = `<button class="stepback" onclick="zeigeView(0)">\u2039 Ablauf</button><div class="nx"><div class="lbl">PUNKTE</div></div>`;
+      save(); scrollNach(y0);
+      return;
+    }
+    if (state.view === 4) {
+      document.getElementById('main').innerHTML = sendenAnsicht();
+      document.getElementById('botbar').innerHTML = `<button class="stepback" onclick="zeigeView(0)">\u2039 Ablauf</button><div class="nx"><div class="lbl">SENDEN</div></div>`;
+      save(); scrollNach(y0);
+      return;
+    }
+    const alleFertig = naechsterOffen(0) < 0;
+    if (alleFertig) {
+      h += `<div class="alldone">\u2705 Tour komplett! \u23f1 ${fmtM(istGes() / 60)} min (Soll ${fmtM(sollGesMin)} min)</div>`;
+      h += '<button class="report z" onclick="reportZeit()">\u23f1 Zeit-Protokoll senden</button>';
+      if (mc) h += '<button class="report" onclick="zeigeView(1)">\u26a0 Fehlt-Liste offen (' + mc + ')</button>';
+      h = ablaufListe(h);
+      document.getElementById('main').innerHTML = h;
+      document.getElementById('botbar').innerHTML = `<button class="stepback" onclick="stepZurueck()">\u2039 Schritt</button><div class="nx"><div class="lbl">TOUR FERTIG \ud83c\udf89</div></div>`;
+      save(); scrollNach(y0);
+      return;
+    }
+    const s = STEPS[state.step];
+    // Schritte ohne Positionsliste: Karte bleibt stehen, die Ablauf-Liste laeuft mit und
+    // zeigt immer den aktuellen Punkt. Pack-/Befuell-Schritte behalten ihr Scroll-Verhalten.
+    const mitlauf = !s.mode;
+    setKopf();
+    if (mitlauf) { springTop = false; scrollZiel = 'cur'; }
+    h += `<div class="stepcard${mitlauf ? ' fest' : ''}"><div class="shead"><span class="kbadge">Nr ${s.nr}</span><span class="stitle">${esc(s.t)}</span><span class="ssub">${esc(s.sub || '')}</span></div>${timerStreifen(s)}</div>`;
+    if (s.mode === 'pack') h = packUI(h);
+    else if (s.mode === 'fill') h = fillUI(h, s);
+    h = ablaufListe(h);
+    document.getElementById('main').innerHTML = h;
+
+    const offen = s.mode === 'pack' ? offenPack() : 0;
+    const fBtn = s.mode === 'pack' && offen > 0
+      ? `<button class="fertigbtn" disabled>Noch ${offen} Positionen \u2026</button>`
+      : `<button class="fertigbtn" onclick="fertig()"><span>\u2713 Fertig</span> <span>\u2013 weiter</span></button>`;
+    const sBtn = s.skip ? `<button class="skipbtn ic" style="flex:0 0 auto" onclick="skipStep()"><span>\u21b7</span><small>\u00dcberspringen</small></button>` : '';
+    // Rueckgaengig steht in JEDEM Schritt an derselben Stelle (einheitliche Fussleiste). Es nimmt
+    // nur Positions-Haken zurueck - ausserhalb der Schritte mit Positionsliste ist es deshalb
+    // gesperrt, sonst wuerde unsichtbar ein Haken einer anderen Ansicht zurueckgenommen.
+    const uAn = (s.mode === 'pack' || s.mode === 'fill') && state.hist.length;
+    const uBtn = `<button class="undo ic" id="undo" onclick="undo()" ${uAn ? '' : 'disabled'}><span>\u21a9</span><small>R\u00fcckg\u00e4ngig</small></button>`;
+    const pBtn = `<button class="stepback pause ic${state.pausiert ? ' on' : ''}" onclick="togglePause()"><span>${state.pausiert ? '\u25b6' : '\u23f8'}</span><small>${state.pausiert ? 'Weiter' : 'Pause'}</small></button>`;
+    document.getElementById('botbar').classList.add('fl');
+    document.getElementById('botbar').innerHTML = `<button class="stepback ic" onclick="stepZurueck()" ${state.step ? '' : 'disabled'}><span>\u2039</span><small>Zur\u00fcck</small></button>${pBtn}${uBtn}${sBtn}${fBtn}`;
+    save();
+    leisteZentrieren();
+    scrollNach(y0);
+  }
+
+  // Sekunden-Tick: nur Timer-Anzeigen aktualisieren (kein Voll-Render), alle 10 s speichern.
+  let tickN = 0;
+  setInterval(() => {
+    if (state.view !== 0) return;
+    const s = STEPS[state.step];
+    const el = document.getElementById('tmr');
+    if (el && state.aktiv === s.id) { el.textContent = fmtClock(ist(s.id)); el.className = tmrKlasse(s); }
+    const zg = document.getElementById('zeitges');
+    if (zg) zg.innerHTML = `${state.pausiert ? '\u23f8 ' : '\u23f1 '}<b>${fmtM(istGes() / 60)}</b> / ${fmtM(sollGesMin)} min`;
+    const pn = document.getElementById('pausenote');
+    if (pn && state.pausiert) pn.textContent = '\u23f8 PAUSE \u2013 Timer angehalten (' + fmtM(pauseIst() / 60) + ' min) \u00b7 \u25b6 zum Weitermachen';
+    if ((++tickN % 10) === 0) save();
+  }, 1000);
+
+  // ---- Meldungen ----
+  // Text der Fehlt-Meldung: gemeinsame Funktion fehltText (Fehlpositionen + Info-Liste der nicht
+  // abgehakten Positionen ohne maschinell gelesene Kennungen).
+  window.reportFehlt = async (alt) => {
+    if (state.mailOffen) { zeigeView(4); return; }  // erst die offene Rueckfrage beantworten
+    const ml = missList();
+    if (!ml.length) return;
+    const txt = fehltText(DATA, ml, offenList());
+    const sig = textSig(txt);
+    meldeErgebnis('fehlt', sig, await teile('Fehlt-Meldung Packliste ' + DATA.tour + ' ' + DATA.datum, txt, alt));
+  };
+  // Text des Zeit-Protokolls (auch Grundlage der Gesendet-Signatur zeitSig).
+  function zeitBericht() {
+    let txt = 'ZEIT-PROTOKOLL Lagerliste ' + DATA.tour + ' ' + DATA.datum + '\n';
+    txt += 'Sollzeiten: ' + (P.quelle || '?') + ' \u00b7 Blatt ' + (P.blatt || '?') + ' \u00b7 Mengen aus dem Run des Tages\n';
+    const offenS = STEPS.filter(s => !state.done[s.id] && !state.skipd[s.id]).length;
+    txt += 'Stand: ' + (offenS ? 'Tour NICHT komplett \u2013 ' + offenS + ' von ' + STEPS.length + ' Schritten offen' : 'Tour komplett') + '\n\n';
+    for (const s of STEPS) {
+      const sec = ist(s.id);
+      if (sec < 1 && !state.done[s.id] && !state.skipd[s.id]) continue;
+      txt += '- Nr ' + s.nr + ' \u00b7 ' + s.t + (s.sub ? ' \u00b7 ' + s.sub : '') + ' \u00b7 Ist ' + fmtM(sec / 60) + ' min'
+        + (s.soll ? ' \u00b7 Soll ' + fmtM(s.soll) + ' min \u00b7 mit Puffer ' + fmtM(s.soll * (1 + pufVon(s.nr))) + ' min' + (s.ev ? ' je Ereignis' : '') : '')
+        + (state.skipd[s.id] ? ' \u00b7 \u00fcbersprungen' : (state.done[s.id] ? '' : ' \u00b7 offen')) + '\n';
+    }
+    // Nie begonnene Schritte: eigene Liste ohne "- Nr"-Praefix, damit der Einleser sie nicht als
+    // Messung (Ist 0 min) uebernimmt.
+    const nie = STEPS.filter(s => ist(s.id) < 1 && !state.done[s.id] && !state.skipd[s.id]);
+    if (nie.length) {
+      txt += '\nNoch nicht begonnen (offen): ' + nie.length + ' Schritt(e)\n';
+      // Hoechstens 30 Zeilen, damit die E-Mail kurz bleibt (manche Mail-Apps kuerzen lange mailto-Texte).
+      for (const s of nie.slice(0, 30)) txt += '  \u00b7 Nr ' + s.nr + ' \u00b7 ' + s.t + (s.sub ? ' \u00b7 ' + s.sub : '') + '\n';
+      if (nie.length > 30) txt += '  \u2026 und ' + (nie.length - 30) + ' weitere\n';
+    }
+    txt += '\n' + (BD ? 'Bedarfs-Mengen' : NE ? 'ToDos nicht erfasst' : 'Bedarfs-Annahmen') + ' je Tour (im Gesamt-Soll): Nr 8 \u00d7 ' + (P.muenz || 0) + ' = ' + fmtM((P.muenz || 0) * sollMin(8, 1))
+      + ' min \u00b7 Nr 9 \u00d7 ' + (P.todos || 0) + ' = ' + fmtM((P.todos || 0) * sollMin(9, 1)) + ' min'
+      + ' \u00b7 Quelle: ' + (BD ? 'offene Aufgaben, Stand ' + String(P.bedarf.stand || '?') : NE ? 'ToDos nicht erfasst (0)' : 'Katalog-Annahme') + '\n';
+    txt += 'Fahrzeit gesamt: Ist ' + fmtM(fahrtIst() / 60) + ' min \u00b7 Soll ' + fmtM(P.fahrzeit || 0) + ' min \u00b7 mit Puffer ' + fmtM((P.fahrzeit || 0) * (1 + pufVon(4))) + ' min\n';
+    txt += 'Pausen gesamt: ' + fmtM(pauseIst() / 60) + ' min (nicht in den Schritt-Zeiten enthalten)\n';
+    // Gesamt-Soll mit Puffer = dieselbe Summe wie in der Zeit-Uebersicht (Spalte "+Puffer").
+    const sollMitPuffer = zeitZeilen().reduce((a, z) => a + z.mp, 0);
+    txt += 'GESAMT: Ist ' + fmtM(istGes() / 60) + ' min \u00b7 Soll ' + fmtM(sollGesMin) + ' min \u00b7 mit Puffer ' + fmtM(sollMitPuffer) + ' min\n';
+    return txt + arbeitszeitZeilen();
+  }
+  // Uhrzeiten fuer den Bericht (lokale Geraetezeit), als eigene Zeilen NACH dem bisherigen
+  // Text - alle Zeilen davor bleiben byte-gleich (bestehende Einleser). Format:
+  //   Arbeitszeit: Beginn <JJJJ-MM-TT HH:MM|offen|nicht erfasst> . Ende <JJJJ-MM-TT HH:MM|offen>
+  //   Pausen mit Uhrzeit (<n>): <keine|von-bis, ...>   Luecken ohne Timer (<n>): <keine|von-bis, ...>
+  // von/bis = HH:MM am Tag des Beginns, sonst JJJJ-MM-TT HH:MM; laufende Pause: von-offen.
+  function arbeitszeitZeilen() {
+    const zw = n => (n < 10 ? '0' : '') + n;
+    const tag = ms => { const d = new Date(ms); return d.getFullYear() + '-' + zw(d.getMonth() + 1) + '-' + zw(d.getDate()); };
+    const uhr = ms => { const d = new Date(ms); return zw(d.getHours()) + ':' + zw(d.getMinutes()); };
+    const tag0 = state.beginn ? tag(state.beginn) : '';
+    const zp = ms => (tag(ms) === tag0 ? '' : tag(ms) + ' ') + uhr(ms);
+    const liste = l => l.length ? l.join(', ') : 'keine';   // immer vollstaendig (keine Kappung)
+    const p = state.pausen.map(x => zp(x[0]) + '\u2013' + zp(x[1]));
+    if (state.pausiert && state.pauseSeit) p.push(zp(state.pauseSeit) + '\u2013offen');
+    const l = state.luecken.map(x => zp(x[0]) + '\u2013' + zp(x[1]));
+    return 'Arbeitszeit: Beginn ' + (state.beginn ? tag(state.beginn) + ' ' + uhr(state.beginn) : (state.beginn === 0 ? 'nicht erfasst' : 'offen'))
+      + ' \u00b7 Ende ' + (state.aktiv || !state.ende ? 'offen' : tag(state.ende) + ' ' + uhr(state.ende)) + '\n'
+      + 'Pausen mit Uhrzeit (' + p.length + '): ' + liste(p) + '\n'
+      + 'L\u00fccken ohne Timer (' + l.length + '): ' + liste(l) + '\n';
+  }
+  window.reportZeit = async (alt) => {
+    if (state.mailOffen) { zeigeView(4); return; }  // erst die offene Rueckfrage beantworten
+    const txt = zeitBericht();
+    meldeErgebnis('zeit', textSig(txt), await teile('Zeit-Protokoll Lagerliste ' + DATA.tour + ' ' + DATA.datum, txt, alt));
+  };
+  // Nur echtes Teilen zaehlt sofort als gesendet. Nach dem Oeffnen des Mail-Programms fragt die
+  // Senden-Ansicht "Abgeschickt?" (state.mailOffen); erst "Ja" zaehlt. Kopieren zaehlt nie.
+  function meldeErgebnis(art, sig, r) {
+    if (r === 'geteilt') { state.meld[art] = sig; state.mailOffen = null; }
+    else if (r === 'mail') { state.mailOffen = {art, sig}; state.view = 4; springTop = true; }
+    else return;
+    save(); render();
+  }
+  window.mailBestaetigt = ja => {
+    const o = state.mailOffen;
+    state.mailOffen = null;
+    if (ja && o && (o.art === 'fehlt' || o.art === 'zeit')) state.meld[o.art] = o.sig;
+    save(); render();
+  };
+  // Rueckgabe wie sendeMeldung: 'mail' / 'geteilt' / 'kopiert' / false (Auswertung in meldeErgebnis).
+  const teile = (titel, txt, alt) => sendeMeldung(DATA, titel, txt, alt);
+
+  // ---- Sprachausgabe / -steuerung ----
+  let voiceOn = !!state.voiceOn, micOn = false, recog = null, speaking = false;
+  let recLive = false, sprachEnde = 0, uGen = 0;
+  const synth = window.speechSynthesis;
+  const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const RATE = IOS ? 1.05 : 1.25;
+  function speak(txt) {
+    if (!voiceOn || !synth) return;
+    try {
+      // iOS spielt bei JEDEM Start der Spracherkennung einen Systemton. Deshalb laeuft die
+      // Erkennung dort waehrend der Ansage weiter (Eigenecho wird per speaking/sprachEnde
+      // ignoriert) statt sie zu stoppen und neu zu starten.
+      // Generationszaehler: Callbacks einer per cancel() verworfenen Ansage duerfen die
+      // Echo-Sperre der laufenden Ansage nicht vorzeitig aufheben. Die neue Generation gilt
+      // schon VOR cancel(), weil der Browser die Abbruch-Meldung der alten Ansage sofort
+      // (synchron) ausliefern kann. Die Sperre steht auch vor recog.abort(), damit ein sofort
+      // gemeldetes Erkennungsende die Erkennung nicht waehrend der Ansage neu startet.
+      const g = ++uGen;
+      speaking = true;
+      if (recog && !IOS) { try { recog.abort(); } catch(e){} }
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'de-DE'; u.rate = RATE;
+      const ansageEnde = () => { if (g !== uGen || !speaking) return; speaking = false; sprachEnde = Date.now(); if (micOn && !recLive) startRecog(); };
+      u.onend = u.onerror = ansageEnde;
+      synth.speak(u);
+      // Sicherheitsnetz: Meldet der Browser das Ende einer Ansage nicht (auf iOS beobachtet),
+      // bliebe die Echo-Sperre fuer immer an und kein Sprachkommando kaeme mehr durch. Darum:
+      // spricht der Browser nach 1,5 s nicht mehr (und hat nichts in der Warteschlange) oder
+      // sind 45 s vergangen, gilt die Ansage als beendet. Nach 45 s wird die Ausgabe vorher
+      // abgebrochen, damit die Sperre nie aufgeht, waehrend noch gesprochen wird.
+      const t0 = Date.now();
+      const wache = setInterval(() => {
+        if (g !== uGen || !speaking) { clearInterval(wache); return; }
+        const dauer = Date.now() - t0;
+        if (dauer > 45000) { clearInterval(wache); try { synth.cancel(); } catch(e){} ansageEnde(); }
+        else if (dauer > 1500 && !synth.speaking && !synth.pending) { clearInterval(wache); ansageEnde(); }
+      }, 500);
+    } catch(e) { speaking = false; }
+  }
+  // iOS gibt die Sprachausgabe erst frei, wenn einmal eine Ansage beim Antippen gestartet wurde.
+  // Nach dem Neuladen ist der Lautsprecher-Knopf aber schon aus dem Speicher an; eine nur per
+  // Sprachkommando ausgeloeste Ansage bliebe dann stumm. Deshalb startet das erste Antippen
+  // (egal wo) einmal eine stille Ansage, die die Sprachausgabe freigibt.
+  let sprachFrei = false;
+  const sprachFreigabe = () => {
+    if (sprachFrei || !IOS || !voiceOn || !synth) return;
+    sprachFrei = true;
+    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch(e){}
+  };
+  ['touchend', 'click'].forEach(ev => document.addEventListener(ev, sprachFreigabe, true));
+  const sprich = it => it.qty + ' mal ' + it.name.replace(/\(.*?\)/g, ' ').replace(/\s+/g, ' ').trim();
+  const aktuelleMaschine = () => {
+    const s = STEPS[state.step];
+    if (s.mode === 'pack') return DATA.machines[state.tab];
+    if (s.mode === 'fill') return DATA.machines[s.mi];
+    return null;
+  };
+  // Ansagetext der naechsten offenen Position ('' ausserhalb der Ablauf-Ansicht oder ohne Kiste).
+  function itemText() {
+    if (state.view !== 0) return '';
+    const m = aktuelleMaschine();
+    if (!m) return '';
+    const open = m.items.filter(it => !st(k(m, it)));
+    return open.length ? sprich(open[0]) : 'Fertig hier.';
+  }
+  function ansageItem(prefix) {
+    if (!voiceOn) return;
+    const t = itemText();
+    if (t) speak((prefix || '') + t);
+  }
+  function ansageSchritt() {
+    if (!voiceOn) return;
+    const s = STEPS[state.step];
+    // Schritt und erste Position in EINER Ansage: frueher brach die 50 ms spaeter gestartete
+    // Positions-Ansage (speak -> cancel) die Schritt-Ansage ab.
+    if (s.mode === 'pack' || s.mode === 'fill') speak('Nummer ' + s.nr + '. ' + s.t + '. ' + itemText());
+    else speak('Nummer ' + s.nr + '. ' + s.t + (s.sub ? '. ' + s.sub : '') + '.');
+  }
+  window.toggleVoice = () => {
+    voiceOn = !voiceOn; state.voiceOn = voiceOn; save(); updVB();
+    if (voiceOn) { sprachFrei = true; ansageSchritt(); } else if (synth) synth.cancel();
+  };
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function startRecog() {
+    if (!SR || !micOn) return;
+    try {
+      recog = new SR();
+      recog.lang = 'de-DE'; recog.continuous = true; recog.interimResults = false;
+      recog.onstart = () => { recLive = true; };
+      recog.onresult = ev => {
+        // Eigene Ansage (und deren Nachlauf) nicht als Kommando werten - aber sichtbar machen,
+        // damit ein waehrend der Ansage gesprochenes Kommando erkennbar wiederholt werden muss.
+        const t = ev.results[ev.results.length - 1][0].transcript.toLowerCase().trim();
+        if (speaking || Date.now() - sprachEnde < 1000) {
+          document.getElementById('heard').textContent = '\u201e' + t + '\u201c \u2013 w\u00e4hrend der Ansage ignoriert';
+          return;
+        }
+        document.getElementById('heard').textContent = '\u201e' + t + '\u201c';
+        handleVoice(t);
+      };
+      recog.onend = () => { recLive = false; if (micOn && !speaking) { try { recog.start(); recLive = true; } catch(e){} } };
+      recog.onerror = e => {
+        recLive = false;
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+          micOn = false; updVB();
+          document.getElementById('heard').textContent = 'Mikrofon nicht erlaubt';
+        }
+      };
+      recog.start();
+      recLive = true;
+    } catch(e) {
+      // Synchroner Startfehler: sichtbar machen statt still ein "aktives" Mikro anzuzeigen.
+      recLive = false; micOn = false; updVB();
+      document.getElementById('heard').textContent = 'Mikro-Start fehlgeschlagen \u2013 \ud83c\udfa4 erneut antippen';
+    }
+  }
+  function handleVoice(t) {
+    if (state.view !== 0) { if (/zur\u00fcck/.test(t)) zeigeView(0); return; }
+    if (/\bpause\b/.test(t)) { if (!state.pausiert) togglePause(); return; }
+    if (state.pausiert) { if (/weiter|fortsetzen/.test(t)) togglePause(); return; }
+    const s = STEPS[state.step];
+    const m = aktuelleMaschine();
+    if (/schritt fertig|fertig weiter|weiter jetzt/.test(t)) { fertig(); return; }
+    if (/\u00fcberspringen/.test(t)) { if (s.skip) skipStep(); return; }
+    if (m) {
+      const open = m.items.filter(it => !st(k(m, it)));
+      if (/zur\u00fcck|r\u00fcckg\u00e4ngig/.test(t)) undo();
+      else if (/fehlt|nicht da|nicht vorr\u00e4tig|nicht verf\u00fcgbar|leer/.test(t)) { if (open.length) mark(k(m, open[0]), 2); }
+      else if (/gepackt|weiter|okay|erledigt|\bok\b|hab ich/.test(t)) { if (open.length) mark(k(m, open[0]), 1); else fertig(); }
+      else if (/wiederhol|noch ?mal|was war das/.test(t)) ansageItem();
+      else if (/n\u00e4chste kiste/.test(t)) { if (s.mode === 'pack' && state.tab < DATA.machines.length - 1) go(state.tab + 1); }
+    } else {
+      // Kurz-Aeusserungen verlangen: eine (echote) lange Schritt-Ansage wie
+      // "Nummer 18. Abschliessen und fertig." darf den Schritt nicht abschliessen.
+      if (/zur\u00fcck/.test(t)) stepZurueck();
+      else if (t.length < 20 && /fertig|erledigt|weiter|okay|\bok\b/.test(t)) fertig();
+      else if (/wiederhol|noch ?mal/.test(t)) ansageSchritt();
+    }
+  }
+  window.toggleMic = () => {
+    const heard = document.getElementById('heard');
+    if (!SR) { heard.textContent = 'Spracherkennung hier nicht verf\u00fcgbar'; return; }
+    if (!window.isSecureContext) { heard.textContent = 'Mikro braucht HTTPS-Seite'; return; }
+    micOn = !micOn; updVB();
+    if (micOn) {
+      // Mikro als erste Bedienung schaltet auch das Vorlesen an -> iOS-Freigabe hier (Antippen) holen.
+      if (!voiceOn) { voiceOn = true; state.voiceOn = true; save(); }
+      sprachFreigabe();
+      heard.textContent = 'H\u00f6re zu \u2026 (\u201egepackt\u201c, \u201efehlt\u201c, \u201efertig\u201c)';
+      startRecog(); updVB();
+    } else { heard.textContent = ''; if (recog) { try { recog.abort(); } catch(e){} } }
+  };
+  function updVB() {
+    document.getElementById('vb').className = 'vbtn' + (voiceOn ? ' on' : '');
+    document.getElementById('mb').className = 'vbtn mic' + (micOn ? ' on' : '');
+  }
+  updVB();
+  if ('wakeLock' in navigator) { const wl = () => navigator.wakeLock.request('screen').catch(()=>{}); wl(); document.addEventListener('visibilitychange', () => { if (!document.hidden) wl(); }); }
+  save();
+  render();
+}
+
+// ==================== Klassische Packliste (Fallback ohne Ablauf-Daten) ====================
+function legacyApp(DATA) {
+kennzeichneAlter(DATA, 'Packliste');
+const KEY = 'packliste_' + DATA.datum + '_' + DATA.tour;
+let state = JSON.parse(LS.getItem(KEY) || '{"items":{},"part":{},"hist":[],"tab":0}');
+if (!state.items) state = {items:{},part:{},hist:[],tab:0};
+if (!state.part) state.part = {};
+const FEHLT = DATA.machines.length;
+if (typeof state.tab !== 'number' || state.tab < 0 || state.tab > FEHLT) state.tab = 0;
+const save = () => LS.setItem(KEY, JSON.stringify(state));
+const k = (m,it) => m.device + '_' + it.id;
+const selTxt = it => it.sel.join('+') || '\u2013';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Status je Position: 0 offen, 1 komplett gepackt, 2 nichts vorraetig, 3 Teilmenge gepackt.
+const st = key => state.items[key] || 0;
+const partOf = key => state.part[key] || 0;
+// Fehlmenge (fuer Fehlt-Tab + Meldung + Korrektur): status 2 = ganze Menge, status 3 = Rest.
+const missQty = (m,it) => { const s = st(k(m,it)); return s===2 ? it.qty : s===3 ? Math.max(0, it.qty - partOf(k(m,it))) : 0; };
+const rest = m => m.items.filter(it => !st(k(m,it))).length;
+const missList = () => DATA.machines.flatMap((m,i) => m.items.filter(it => missQty(m,it) > 0).map(it => ({m, i, it, miss: missQty(m,it)})));
+let ui = {pickKey:null, pickVal:0};
+// Scroll-Verhalten: nach dem Abhaken zum naechsten offenen Punkt (#nextitem),
+// sonst Position halten; nur Kisten-/Tab-Wechsel springt nach oben.
+let springTop = true, scrollZiel = null;
+
+function row(m, it, cls, boxTxt, withX, qtyHtml, sub) {
+  const key = k(m,it);
+  const x = withX ? `<button class="xbtn" onclick="event.stopPropagation();mark('${key}',2)">\u2717 fehlt</button>` : '';
+  const subH = sub ? `<span class="psub">${esc(sub)}</span>` : '';
+  const q = qtyHtml != null ? qtyHtml : ('\u00d7 ' + it.qty);
+  return `<li class="${cls}" onclick="mark('${key}',${cls?0:1})"><span class="box">${boxTxt}</span><span class="sel">${selTxt(it)}</span><span class="nm">${esc(it.name)}<span class="art">${esc(it.art)}</span>${subH}</span>${x}<span class="qty">${q}</span></li>`;
+}
+
+function render() {
+  const y0 = window.scrollY || 0;
+  if (!DATA.machines.length) {
+    document.getElementById('main').innerHTML = '<div class="nodata">F\u00fcr die ' + esc(DATA.tour) + ' ist noch keine Liste ver\u00f6ffentlicht.<br>Sie erscheint hier automatisch nach der n\u00e4chsten Bef\u00fcllung.</div>';
+    document.getElementById('prog').textContent = ''; document.getElementById('navzone').innerHTML = '';
+    document.getElementById('nx').innerHTML = ''; document.getElementById('undo').disabled = true;
+    if (springTop) { window.scrollTo(0,0); springTop = false; }
+    return;
+  }
+  const mc = missList().length;
+  document.getElementById('navzone').innerHTML = '<div class="tabs" id="tabs"></div>';
+  document.getElementById('tabs').innerHTML = DATA.machines.map((mm,i) => {
+    const r = rest(mm);
+    // Offene Stueck je Kiste (passend zur Stueckzahl im Kopf).
+    const rStk = mm.items.reduce((a,it)=>a+(st(k(mm,it))?0:it.qty),0);
+    const cls = 'tab' + (i===state.tab?' act':'') + (r===0?' done':'');
+    return `<div class="${cls}" onclick="go(${i})">${i+1}\u00b7${esc(mm.label)}${r===0?' \u2713':' ('+rStk+' Stk.)'}</div>`;
+  }).join('') + `<div class="tab warn${state.tab===FEHLT?' act':''}" onclick="go(${FEHLT})">\u26a0 Fehlt (${mc})</div>`;
+
+  const allT = DATA.machines.reduce((n,m)=>n+m.items.length,0);
+  const offen = DATA.machines.reduce((n,m)=>n+m.items.filter(it=>!st(k(m,it))).length,0);
+  // Stueckzahl oben rechts: gepackte Stueck / Bedarf gesamt.
+  // Status 1 = ganze Menge, Status 3 = Teilmenge, Status 2 = nichts gepackt.
+  const stkGes = DATA.machines.reduce((n,m)=>n+m.items.reduce((a,it)=>a+it.qty,0),0);
+  const stkGep = DATA.machines.reduce((n,m)=>n+m.items.reduce((a,it)=>{const s=st(k(m,it));return a+(s===1?it.qty:s===3?Math.min(partOf(k(m,it)),it.qty):0);},0),0);
+  // Fehlende Stueck = Summe der Fehlmengen (wie Fehlt-Tab/Meldung), nur anzeigen wenn > 0.
+  const stkFehlt = missList().reduce((a,e)=>a+e.miss,0);
+  document.getElementById('prog').innerHTML = `<b>${stkGep}</b> / ${stkGes} St\u00fcck${stkFehlt?` \u00b7 <i>${stkFehlt} \u26a0</i>`:''}`;
+  document.getElementById('bar').style.width = allT ? ((allT-offen)/allT*100)+'%' : '100%';
+  document.getElementById('undo').disabled = !state.hist.length;
+
+  let h = '';
+  if (state.tab === FEHLT) {
+    const ml = missList();
+    h += '<h3 class="warn">Fehlmengen \u2013 bitte melden</h3>';
+    if (ml.length) {
+      let lastI = -1;
+      for (const e of ml) {
+        if (e.i !== lastI) { if (lastI >= 0) h += '</ul>'; h += `<div class="mgroup">Kiste ${e.i+1} \u00b7 ${esc(e.m.label)} <span class="dev">#${esc(e.m.device)}</span></div><ul>`; lastI = e.i; }
+        const s = st(k(e.m,e.it));
+        h += row(e.m, e.it, 'miss', s===3?'\u00bd':'!', false, '\u00d7 ' + e.miss, s===3 ? (partOf(k(e.m,e.it)) + ' gepackt \u00b7 Rest fehlt') : '');
+      }
+      h += '</ul><button class="report" onclick="reportFehlt()">\ud83d\udce4 Fehlt-Liste senden</button>';
+      if (meldeAdresse(DATA)) h += '<div class="sendst"><span></span><button class="altlink" onclick="reportFehlt(true)">andere App \u2026</button></div>';
+      h += '<div class="hint">' + sendeHinweis(DATA) + ' Senden geht jederzeit, auch wenn noch nicht alles abgehakt ist. Antippen macht eine Markierung r\u00fcckg\u00e4ngig.</div>';
+    } else {
+      h += '<div class="alldone">\u2705 Nichts fehlt!</div>';
+    }
+  } else {
+    const m = DATA.machines[state.tab];
+    const open = m.items.filter(it => !st(k(m,it)));
+    const miss = m.items.filter(it => st(k(m,it))===2);
+    const partial = m.items.filter(it => st(k(m,it))===3);
+    const done = m.items.filter(it => st(k(m,it))===1);
+    if (open.length) {
+      const it = open[0], key = k(m,it);
+      h += `<div class="now" id="nextitem">
+        <div class="mhead"><span class="kbadge">Kiste ${state.tab+1}</span><span class="mname">${esc(m.label)}</span></div>
+        <div class="lbl">JETZT PACKEN</div>
+        <div class="nowrow"><span class="nowsel">${selTxt(it)}</span>
+        <div class="nowrest"><div class="nowtxt"><div class="nowname">${esc(it.name)}</div><div class="nowart">${esc(it.art)}</div></div><span class="nowqty">\u00d7 ${it.qty}</span></div></div>`;
+      if (ui.pickKey === key) {
+        const v = ui.pickVal, mv = it.qty - v;
+        h += `<div class="partpick">
+          <div class="pq">Wie viele <b>gepackt</b>? (Bedarf ${it.qty}) \u00b7 Zahl antippen = eintippen</div>
+          <div class="pickrow"><button class="stepbtn" id="pickminus" ${v<=0?'disabled':''} onclick="pickAdj(-1,${it.qty})">\u2212</button>${pickFeld(v, key, it.qty)}<button class="stepbtn" id="pickplus" ${v>=it.qty?'disabled':''} onclick="pickAdj(1,${it.qty})">+</button></div>
+          <div class="pickmiss" id="pickmiss">${mv>0?('\u26a0 '+mv+' fehlt \u2013 wird gemeldet'):'\u2705 alles vorhanden'}</div>
+          <div class="pickact"><button class="pickok" onclick="pickOk('${key}',${it.qty})">\u2713 \u00dcbernehmen</button><button class="pickcancel" onclick="pickCancel()">Abbrechen</button></div>
+        </div>`;
+      } else {
+        h += `<div class="btnrow"><button class="nowbtn" onclick="mark('${key}',1)">\u2713 Gepackt</button><button class="partbtn" onclick="startPart('${key}',${it.qty})">\u2248 Teilmenge</button><button class="missbtn" onclick="mark('${key}',2)">\u2717 Nicht vorr\u00e4tig</button></div>`;
+      }
+      h += `</div>`;
+    } else {
+      const fehltN = miss.length + partial.length;
+      h += fehltN
+        ? `<div class="alldone w">\u26a0 Kiste ${state.tab+1} fertig \u2013 ${fehltN} Position(en) mit Fehlmenge (siehe \u201eFehlt\u201c)</div>`
+        : `<div class="alldone">\u2705 Kiste ${state.tab+1} \u201e${esc(m.label)}\u201c komplett!</div>`;
+    }
+    if (open.length > 1)
+      h += '<h3>Noch offen</h3><ul>' + open.slice(1).map(it => row(m,it,'','',true)).join('') + '</ul>';
+    if (partial.length)
+      h += '<h3 class="warn">Teilweise gepackt</h3><ul>' + partial.map(it => row(m,it,'miss','\u00bd',false,'\u00d7 '+missQty(m,it),partOf(k(m,it))+' gepackt \u00b7 Rest fehlt')).join('') + '</ul>';
+    if (miss.length)
+      h += '<h3 class="warn">Nicht vorr\u00e4tig</h3><ul>' + miss.map(it => row(m,it,'miss','!',false)).join('') + '</ul>';
+    if (done.length)
+      h += '<h3>Gepackt</h3><ul>' + done.map(it => row(m,it,'done','\u2713',false)).join('') + '</ul>';
+  }
+  document.getElementById('main').innerHTML = h;
+
+  let nh = '';
+  if (state.tab !== FEHLT) {
+    const m = DATA.machines[state.tab];
+    const open = m.items.filter(it => !st(k(m,it)));
+    const nx = open.slice(1,4);
+    nh = nx.length
+      ? '<div class="lbl">DANACH</div>' + nx.map(it => `<div class="nrow"><b>${selTxt(it)}</b><span class="n">${esc(it.name)}</span><span class="q">\u00d7 ${it.qty}</span></div>`).join('')
+      : (open.length ? '<div class="lbl">DANACH</div><div class="nrow"><span class="n">\u2014 letzte Position dieser Kiste \u2014</span></div>' : '<div class="lbl">KISTE FERTIG \ud83c\udf89</div>');
+  } else {
+    nh = '<div class="lbl">FEHLT-\u00dcBERSICHT</div>';
+  }
+  document.getElementById('nx').innerHTML = nh;
+  save();
+  // Kisten-Leiste: aktiven Reiter sichtbar halten (wird je Render neu aufgebaut).
+  const tb = document.querySelector('.tabs');
+  const akt = tb && tb.querySelector('.tab.act');
+  if (tb && akt) tb.scrollLeft = Math.max(0, akt.offsetLeft - (tb.clientWidth - akt.offsetWidth) / 2);
+  if (springTop) { window.scrollTo(0,0); springTop = false; scrollZiel = null; }
+  else if (scrollZiel === 'next' && document.getElementById('nextitem')) {
+    scrollZiel = null;
+    const el = document.getElementById('nextitem');
+    const kopf = (document.querySelector('header') || {}).offsetHeight || 0;
+    window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - kopf - 8));
+  }
+  else { scrollZiel = null; window.scrollTo(0, y0); }
+}
+window.go = i => { state.tab = i; ui.pickKey = null; springTop = true; render(); announce(); };
+// Kiste komplett -> automatisch zur naechsten Kiste mit offenen Positionen.
+function packWeiter() {
+  if (state.tab >= FEHLT) return '';
+  const m = DATA.machines[state.tab];
+  if (!m || m.items.some(it => !st(k(m, it)))) return '';
+  for (let d = 1; d < DATA.machines.length; d++) {
+    const j = (state.tab + d) % DATA.machines.length;
+    if (DATA.machines[j].items.some(it => !st(k(DATA.machines[j], it)))) {
+      const alt = state.tab;
+      state.tab = j;
+      return 'Kiste ' + (alt + 1) + ' fertig. Kiste ' + (j + 1) + '. ';
+    }
+  }
+  return '';
+}
+window.mark = (key, val) => {
+  const prev = st(key), prevPart = state.part[key];
+  ui.pickKey = null;
+  let ansage = '';
+  if (val === 0) { delete state.items[key]; delete state.part[key]; }
+  else { state.items[key] = val; if (val !== 3) delete state.part[key]; scrollZiel = 'next'; ansage = packWeiter(); }
+  state.hist.push({key, prev, prevPart});
+  if (state.hist.length > 200) state.hist.shift();
+  render();
+  if (navigator.vibrate) navigator.vibrate(val===2 ? [40,60,40] : val===3 ? [30,40,30] : 30);
+  announce((val===2 ? 'Als fehlend markiert. ' : val===3 ? 'Teilmenge gebucht. ' : '') + ansage);
+};
+window.markPart = (key, n) => {
+  const prev = st(key), prevPart = state.part[key];
+  ui.pickKey = null;
+  state.items[key] = 3; state.part[key] = n;
+  scrollZiel = 'next';
+  const ansage = packWeiter();
+  state.hist.push({key, prev, prevPart});
+  if (state.hist.length > 200) state.hist.shift();
+  render();
+  if (navigator.vibrate) navigator.vibrate([30,40,30]);
+  announce('Teilmenge gebucht. ' + ansage);
+};
+window.startPart = (key, qty) => { ui.pickKey = key; ui.pickVal = qty > 1 ? qty - 1 : 0; render(); };
+window.pickAdj = (delta, qty) => { ui.pickVal = Math.max(0, Math.min(qty, ui.pickVal + delta)); render(); };
+window.pickSet = (el, qty) => { ui.pickVal = pickLesen(el, qty); };
+window.pickCancel = () => { ui.pickKey = null; render(); };
+window.pickOk = (key, qty) => { const v = ui.pickVal; if (v >= qty) mark(key, 1); else if (v <= 0) mark(key, 2); else markPart(key, v); };
+window.undo = () => {
+  const a = state.hist.pop();
+  if (!a) return;
+  ui.pickKey = null;
+  if (a.prev === 0) delete state.items[a.key]; else state.items[a.key] = a.prev;
+  if (a.prevPart == null) delete state.part[a.key]; else state.part[a.key] = a.prevPart;
+  // Zurueck zur Kiste der zurueckgenommenen Position (falls der Autowechsel schon weiter ist).
+  if (state.tab < FEHLT) {
+    const mi = DATA.machines.findIndex(m => String(a.key).indexOf(m.device + '_') === 0);
+    if (mi >= 0) state.tab = mi;
+  }
+  render();
+  if (navigator.vibrate) navigator.vibrate(15);
+  // "Ruecknahme" statt "Zurueckgenommen": das Echo der eigenen Ansage darf nicht
+  // das Sprachkommando /zurueck/ ausloesen.
+  announce('R\u00fccknahme. ');
+};
+window.reportFehlt = async (alt) => {
+  const ml = missList();
+  if (!ml.length) return;
+  // Gleicher Text wie im Ablauf-Modus (fehltText): Fehlpositionen + Info-Liste der nicht abgehakten Positionen.
+  const offen = DATA.machines.flatMap((m,i) => m.items.filter(it => !st(k(m,it))).map(it => ({m, i, it})));
+  await sendeMeldung(DATA, 'Fehlt-Meldung Packliste ' + DATA.tour + ' ' + DATA.datum, fehltText(DATA, ml, offen), alt);
+};
+
+let voiceOn = !!state.voiceOn, micOn = false, recog = null, speaking = false;
+let recLive = false, sprachEnde = 0, uGen = 0;
+const synth = window.speechSynthesis;
+// iOS spricht beim gleichen rate-Wert schneller als Android -> geraeteabhaengiges Tempo
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const RATE = IOS ? 1.05 : 1.25;
+function speak(txt) {
+  if (!voiceOn || !synth) return;
+  try {
+    // iOS spielt bei jedem Start der Spracherkennung einen Systemton -> dort nicht stoppen/neu starten.
+    // Generationszaehler: Callbacks verworfener Ansagen heben die Echo-Sperre nicht vorzeitig auf
+    // (neue Generation schon VOR cancel(), die Abbruch-Meldung kann synchron kommen); Sperre
+    // auch vor recog.abort(), damit ein sofortiges Erkennungsende keinen Neustart ausloest.
+    const g = ++uGen;
+    speaking = true;
+    if (recog && !IOS) { try { recog.abort(); } catch(e){} }
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'de-DE'; u.rate = RATE;
+    const ansageEnde = () => { if (g !== uGen || !speaking) return; speaking = false; sprachEnde = Date.now(); if (micOn && !recLive) startRecog(); };
+    u.onend = u.onerror = ansageEnde;
+    synth.speak(u);
+    // Sicherheitsnetz gegen eine haengende Echo-Sperre (Ende der Ansage nicht gemeldet, iOS).
+    const t0 = Date.now();
+    const wache = setInterval(() => {
+      if (g !== uGen || !speaking) { clearInterval(wache); return; }
+      const dauer = Date.now() - t0;
+      if (dauer > 45000) { clearInterval(wache); try { synth.cancel(); } catch(e){} ansageEnde(); }
+      else if (dauer > 1500 && !synth.speaking && !synth.pending) { clearInterval(wache); ansageEnde(); }
+    }, 500);
+  } catch(e) { speaking = false; }
+}
+// iOS: Sprachausgabe erst nach einer beim Antippen gestarteten Ansage frei -> beim ersten
+// Antippen nach dem Laden (Lautsprecher schon an) einmal eine stille Ansage starten.
+let sprachFrei = false;
+const sprachFreigabe = () => {
+  if (sprachFrei || !IOS || !voiceOn || !synth) return;
+  sprachFrei = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch(e){}
+};
+['touchend', 'click'].forEach(ev => document.addEventListener(ev, sprachFreigabe, true));
+const sprich = it => it.qty + ' mal ' + it.name.replace(/\(.*?\)/g, ' ').replace(/\s+/g, ' ').trim();
+function announce(prefix) {
+  if (!voiceOn || state.tab === FEHLT || !DATA.machines.length) return;
+  const m = DATA.machines[state.tab];
+  const open = m.items.filter(it => !st(k(m,it)));
+  speak((prefix||'') + (open.length ? sprich(open[0]) : 'Kiste ' + (state.tab+1) + ' fertig.'));
+}
+window.toggleVoice = () => {
+  voiceOn = !voiceOn; state.voiceOn = voiceOn; save(); updVB();
+  if (voiceOn) { sprachFrei = true; announce('Vorlesen an. '); } else if (synth) synth.cancel();
+};
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function startRecog() {
+  if (!SR || !micOn) return;
+  try {
+    recog = new SR();
+    recog.lang = 'de-DE'; recog.continuous = true; recog.interimResults = false;
+    recog.onstart = () => { recLive = true; };
+    recog.onresult = ev => {
+      const t = ev.results[ev.results.length-1][0].transcript.toLowerCase().trim();
+      if (speaking || Date.now() - sprachEnde < 1000) {
+        document.getElementById('heard').textContent = '\u201e' + t + '\u201c \u2013 w\u00e4hrend der Ansage ignoriert';
+        return;
+      }
+      document.getElementById('heard').textContent = '\u201e' + t + '\u201c';
+      handleVoice(t);
+    };
+    recog.onend = () => { recLive = false; if (micOn && !speaking) { try { recog.start(); recLive = true; } catch(e){} } };
+    recog.onerror = e => {
+      recLive = false;
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        micOn = false; updVB();
+        document.getElementById('heard').textContent = 'Mikrofon nicht erlaubt';
+      }
+    };
+    recog.start();
+    recLive = true;
+  } catch(e) {
+    recLive = false; micOn = false; updVB();
+    document.getElementById('heard').textContent = 'Mikro-Start fehlgeschlagen \u2013 \ud83c\udfa4 erneut antippen';
+  }
+}
+function handleVoice(t) {
+  if (state.tab === FEHLT) { if (/zur\u00fcck/.test(t)) undo(); return; }
+  const m = DATA.machines[state.tab]; if (!m) return;
+  const open = m.items.filter(it => !st(k(m,it)));
+  if (/zur\u00fcck|r\u00fcckg\u00e4ngig/.test(t)) undo();
+  else if (/fehlt|nicht da|nicht vorr\u00e4tig|nicht verf\u00fcgbar|leer/.test(t)) { if (open.length) mark(k(m,open[0]),2); }
+  else if (/gepackt|weiter|okay|erledigt|\bok\b|hab ich/.test(t)) { if (open.length) mark(k(m,open[0]),1); }
+  else if (/wiederhol|noch ?mal|was war das/.test(t)) announce();
+  else if (/n\u00e4chste kiste/.test(t)) { if (state.tab < DATA.machines.length-1) go(state.tab+1); }
+}
+window.toggleMic = () => {
+  const heard = document.getElementById('heard');
+  if (!SR) { heard.textContent = 'Spracherkennung hier nicht verf\u00fcgbar'; return; }
+  if (!window.isSecureContext) { heard.textContent = 'Mikro braucht HTTPS-Seite'; return; }
+  micOn = !micOn; updVB();
+  if (micOn) {
+    // Mikro als erste Bedienung schaltet auch das Vorlesen an -> iOS-Freigabe hier (Antippen) holen.
+    if (!voiceOn) { voiceOn = true; state.voiceOn = true; save(); }
+    sprachFreigabe();
+    heard.textContent = 'H\u00f6re zu \u2026 (\u201egepackt\u201c, \u201efehlt\u201c, \u201ezur\u00fcck\u201c)';
+    startRecog(); updVB();
+  } else { heard.textContent = ''; if (recog) { try { recog.abort(); } catch(e){} } }
+};
+function updVB() {
+  document.getElementById('vb').className = 'vbtn' + (voiceOn ? ' on' : '');
+  document.getElementById('mb').className = 'vbtn mic' + (micOn ? ' on' : '');
+}
+updVB();
+if ('wakeLock' in navigator) { const wl = () => navigator.wakeLock.request('screen').catch(()=>{}); wl(); document.addEventListener('visibilitychange', () => { if (!document.hidden) wl(); }); }
+render();
 }
 </script>
 </body>
