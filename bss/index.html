@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packliste BSS-Kiosk</title>
+<meta name="claude:search" content="Packliste für eine einmalige Befüllung von vier Verkaufsautomaten an einem Kiosk-Standort. Je Automat eine Abhakliste mit Fach, Artikel und Stückzahl, darunter eine Sammelliste aller Artikel fürs Lager. Farbiges Kopfband mit den Stückzahlen je Automat als Balken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--sky:light-dark(#4fb3e8,#123a5c);--onsky:light-dark(#10223a,#e8f4fc);--line:light-dark(#d9e2ec,#22344a);--soft:light-dark(#5a6b80,#9fb0c4);--acc:#ff7a1a;--row:light-dark(#f4f8fb,#102236)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--sky);color:var(--onsky)}
+h1,h2{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);font-weight:600}
+.meta{margin:0 0 10px;font-weight:600}
+.sub{margin:12px 0 0;max-width:62ch}
+.bars{display:grid;gap:10px;margin-top:28px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-weight:600}
+.bar span:last-child{text-align:right}
+.track{height:22px;background:light-dark(rgba(16,34,58,.12),rgba(255,255,255,.1));border-radius:4px;overflow:hidden}
+.fill{height:100%;border-radius:4px}
+.prog{margin-top:22px;font-weight:600}
+.note{border:2px solid var(--acc);border-radius:8px;padding:16px 18px;margin-top:8px}
+.note h2{color:var(--acc);font-size:22px;margin-bottom:8px}
+.note ul{margin:0;padding-left:1.2em}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
+section.m{margin-top:36px}
+.mh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px}
+.mh .dot{width:20px;height:20px}
+.mh p{margin:0;color:var(--soft);font-weight:600}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;color:var(--soft);font-weight:600;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.f{white-space:nowrap;font-weight:600}
+td.c{width:52px}
+tr.done td{color:var(--soft);text-decoration:line-through}
+tr.done td.c{text-decoration:none}
+input[type=checkbox]{width:26px;height:26px;margin:0;accent-color:var(--acc);cursor:pointer}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.big{font-family:Outfit,Inter,sans-serif;font-size:20px;font-weight:600}
+small{color:var(--soft);font-size:13px}
+.tot td{font-weight:600;border-bottom:0}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--row);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+@media(max-width:600px){.bar{grid-template-columns:5.5em minmax(0,1fr) 3.5em}table{font-size:14px}td{padding:7px 4px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<p class="meta" id="datum">Sonderbefüllung</p>
+<h1 id="titel">BSS-Kiosk</h1>
+<p class="sub">Frowin-von-Hutten-Straße 2, Bad Soden-Salmünster. Einmalige Befüllung ohne Tour: gebucht sind alle Fächer mit Bestand auf oder unter Kritisch, aufgefüllt bis Max.</p>
+<div class="bars" id="bars"></div>
+<p class="prog" id="prog"></p>
+</div></header>
+
+<main class="band"><div class="in">
+<div class="note">
+<h2>Gelb [43]: beim Befüllen gleich umbauen</h2>
+<ul>
+<li>Die Fächer unten sind schon die neue Belegung. Die Schritte stehen in der To-Do-Aufgabe „.Produktanpassung: [43] Frowin-von-Hutten-Straße 2 …“ in OMS Team.</li>
+<li>Ware mit Bestand umräumen: Takis Nacho nach 12/13, TOC nach 16/17, Dr. Doods nach 30/31, Jelly Straws nach 32/33, Fundiez nach 49.</li>
+<li>Doppelspirale 48/49 trennen (48: 15er, 49: 7er), 15er-Doppelspirale nach 52/53, 10er-Doppelspirale in 44/45.</li>
+<li>Amos MeloMochi kommt raus, falls noch Ware in 44/45 liegt.</li>
+</ul>
+</div>
+
+<nav class="nav" id="nav" aria-label="Automaten"></nav>
+<div id="liste"></div>
+
+<section class="m" id="lager">
+<div class="mh"><h2>Sammelliste fürs Lager</h2><p id="lagerinfo"></p></div>
+<div class="scroll"><table id="lagertab"><thead><tr><th>Artikel</th><th class="n">Stück</th><th>Automaten</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<p style="margin-top:24px"><button id="reset" type="button">Alle Haken entfernen</button></p>
+</div></main>
+
+<footer class="band"><div class="in" id="quelle">Quelle: Vendon-Buchung (refill), danach je Automat frisch geprüft.</div></footer>
+
+<script>
+{
+const D={"datum": "2026-12-21", "items": 89, "stueck": 687, "automaten": [{"dev": 595813, "nr": "42", "farbe": "Pink", "hex": "#e8458b", "status": "OK", "stk": 199, "pos": [{"id": 17679163, "fach": "12", "k": 12, "name": "Only Grams 600 Puffs 1ml - Peach Papaya (Superior Blend", "ist": 9, "max": 24, "stk": 15}, {"id": 17679173, "fach": "19", "k": 19, "name": "Only Grams Dual Chamber Vape - Hollywood + Forbidden Gel", "ist": 3, "max": 8, "stk": 5}, {"id": 17679176, "fach": "22", "k": 22, "name": "Only Grams V2 Superior Vape 1ml - Honey Melon (Superior", "ist": 0, "max": 24, "stk": 24}, {"id": 17679170, "fach": "23", "k": 23, "name": "Only Grams V2 Superior Vape 1ml - Pink Lemonade (Superio", "ist": 0, "max": 24, "stk": 24}, {"id": 17679220, "fach": "25", "k": 25, "name": "Canapuff T9HC Vape - Euforic (T9HC, 95%)", "ist": 0, "max": 15, "stk": 15}, {"id": 17679178, "fach": "26", "k": 26, "name": "Butter Squishy - Grün (Crispy Wax)", "ist": 1, "max": 5, "stk": 4}, {"id": 17679203, "fach": "43", "k": 43, "name": "Jack Links - Beef Jerky Original (25g)", "ist": 3, "max": 11, "stk": 8}, {"id": 17679184, "fach": "44", "k": 44, "name": "Snickers - Protein Riegel (47g)", "ist": 0, "max": 13, "stk": 13}, {"id": 17679206, "fach": "45", "k": 45, "name": "Cheez It  - Cheese & Chilli (40g)", "ist": 1, "max": 5, "stk": 4}, {"id": 17679205, "fach": "47", "k": 47, "name": "Kuchenmeister - Puks Cheese Cake (75g)", "ist": 1, "max": 7, "stk": 6}, {"id": 17679189, "fach": "48", "k": 48, "name": "Kuchenmeister - Puks Filled Chocolate Cake (62g)", "ist": 3, "max": 7, "stk": 4}, {"id": 17679204, "fach": "49", "k": 49, "name": "Falcone -XXL-Cookies Schoko (50g)", "ist": 0, "max": 7, "stk": 7}, {"id": 17679193, "fach": "54", "k": 54, "name": "Airwaves - vers Sorten (3er pack)", "ist": 2, "max": 18, "stk": 16}, {"id": 17679196, "fach": "59", "k": 59, "name": "Snickers", "ist": 7, "max": 15, "stk": 8}, {"id": 17679215, "fach": "61", "k": 61, "name": "JANA Ice Tea - Pfirsich (500ml)", "ist": 0, "max": 5, "stk": 5}, {"id": 17679213, "fach": "62", "k": 62, "name": "Arizona - Green Tea (0,5l)", "ist": 0, "max": 5, "stk": 5}, {"id": 17679214, "fach": "63", "k": 63, "name": "QuickVit Durstlöscher - Kirsche (0,5)", "ist": 0, "max": 4, "stk": 4}, {"id": 17679198, "fach": "64", "k": 64, "name": "Durstlöscher - Pfirisch (0,5)", "ist": 0, "max": 4, "stk": 4}, {"id": 17679218, "fach": "65", "k": 65, "name": "Durstlöscher - Pfirisch (0,5)", "ist": 0, "max": 4, "stk": 4}, {"id": 17679199, "fach": "66", "k": 66, "name": "Durstlöscher - Zitrone (0,5)", "ist": 0, "max": 4, "stk": 4}, {"id": 17679200, "fach": "67", "k": 67, "name": "Capri Sun - Mystic Dragon (200ml)", "ist": 0, "max": 10, "stk": 10}, {"id": 17679201, "fach": "68", "k": 68, "name": "Capri sun - Monster Alarm", "ist": 0, "max": 10, "stk": 10}]}, {"dev": 595814, "nr": "43", "farbe": "Gelb", "hex": "#f2c200", "status": "OK", "stk": 229, "pos": [{"id": 17679049, "fach": "10/11", "k": 10, "name": "Takis Chips - Blue Heat (100g)", "ist": 0, "max": 8, "stk": 8}, {"id": 17679050, "fach": "12/13", "k": 12, "name": "Takis Chips - Nacho Intense (92,3g)", "ist": 1, "max": 8, "stk": 7}, {"id": 17679048, "fach": "14/15", "k": 14, "name": "Dipple Mais Chips - Sour Cream Onion (90g)", "ist": 0, "max": 8, "stk": 8}, {"id": 17679047, "fach": "18/19", "k": 18, "name": "Pophouse Caramel Popcorn - Tutti Frutti (140g)", "ist": 0, "max": 8, "stk": 8}, {"id": 17679051, "fach": "20/21", "k": 20, "name": "Samyang Buldak - Carbonara Hot Chicken Flavor (Pink)", "ist": 3, "max": 8, "stk": 5}, {"id": 17679057, "fach": "22/23", "k": 22, "name": "Samyang Buldak - Hot Chicken Ramen Käse (Gelb)", "ist": 3, "max": 8, "stk": 5}, {"id": 17679053, "fach": "24", "k": 24, "name": "Fripsy - Cheese (50g)", "ist": 1, "max": 5, "stk": 4}, {"id": 17679055, "fach": "25", "k": 25, "name": "Fripsy - Italian Mix (50g)", "ist": 1, "max": 6, "stk": 5}, {"id": 17679056, "fach": "26", "k": 26, "name": "Fripsy - Chicken (50g)", "ist": 3, "max": 6, "stk": 3}, {"id": 17679054, "fach": "27", "k": 27, "name": "Doritos Bits - Honey BBQ (30g)", "ist": 0, "max": 10, "stk": 10}, {"id": 17679071, "fach": "28", "k": 28, "name": "Crackzel Pretzel Pieces - Hot Buffalo Wings (85g)", "ist": 0, "max": 4, "stk": 4}, {"id": 17679090, "fach": "34/35", "k": 34, "name": "Bonjuks Rings Gummy Geeks (70g)", "ist": 3, "max": 10, "stk": 7}, {"id": 17679086, "fach": "36", "k": 36, "name": "Bonjuks Freeze Dried - Raspberry (70g)", "ist": 0, "max": 6, "stk": 6}, {"id": 17679087, "fach": "38", "k": 38, "name": "Skittles - Squishy Cloudz Fruits (94g)", "ist": 0, "max": 13, "stk": 13}, {"id": 17679070, "fach": "41", "k": 41, "name": "Hitschies - Saure Drachenzungen brizzle Bälle Limited My", "ist": 0, "max": 8, "stk": 8}, {"id": 17679083, "fach": "43", "k": 43, "name": "Gumi Yum - Minions (26g)", "ist": 0, "max": 7, "stk": 7}, {"id": 17679093, "fach": "44/45", "k": 44, "name": "Chaos Candy - Gummy Cluster Mixed Berries (85g)", "ist": 0, "max": 10, "stk": 10}, {"id": 17679080, "fach": "46", "k": 46, "name": "Trolli - Glühwürmchen Sauer (150g)", "ist": 2, "max": 11, "stk": 9}, {"id": 17679079, "fach": "47", "k": 47, "name": "Avesta - Lico Dips Apple (40g)", "ist": 0, "max": 7, "stk": 7}, {"id": 17679081, "fach": "48", "k": 48, "name": "Chaos Candy Line - Mixed Berries  (26g)", "ist": 0, "max": 15, "stk": 15}, {"id": 17679089, "fach": "50/51", "k": 50, "name": "Kinder Schoko Bon Crispy 67,2g", "ist": 0, "max": 5, "stk": 5}, {"id": 17679092, "fach": "52/53", "k": 52, "name": "McVities Flipz - Dark Chocolate (120g)", "ist": 0, "max": 15, "stk": 15}, {"id": 17679059, "fach": "54", "k": 54, "name": "Kinder Creamy - Milky & Crunchy", "ist": 0, "max": 15, "stk": 15}, {"id": 17679063, "fach": "55", "k": 55, "name": "Milka - Mini Choco Cookies (110g)", "ist": 0, "max": 5, "stk": 5}, {"id": 17679074, "fach": "59", "k": 59, "name": "M&M's - Cookie Dough (120g)", "ist": 2, "max": 7, "stk": 5}, {"id": 17679066, "fach": "63", "k": 63, "name": "Corny - Big Cinnamon Roll (40g)", "ist": 0, "max": 15, "stk": 15}, {"id": 17679069, "fach": "64", "k": 64, "name": "JouyCo Nicezz - Cornet Haselnuss (25g)", "ist": 0, "max": 10, "stk": 10}, {"id": 17679077, "fach": "69", "k": 69, "name": "Tabby - Chicken Chocolate (50g)", "ist": 0, "max": 10, "stk": 10}]}, {"dev": 595816, "nr": "44", "farbe": "Grün", "hex": "#1f9d55", "status": "OK", "stk": 50, "pos": [{"id": 17679113, "fach": "39", "k": 39, "name": "Elfbar Elfliq Liquid 20Mg/ml - Coconut Blueberry", "ist": 0, "max": 15, "stk": 15}, {"id": 17679114, "fach": "40", "k": 40, "name": "Elfbar Elfliq Liquid 20Mg/ml - Dragon Fruit Blueberry", "ist": 0, "max": 15, "stk": 15}, {"id": 17679116, "fach": "44", "k": 44, "name": "Elfbar Elfliq Liquid 20Mg/ml - Frozen Strawberry", "ist": 0, "max": 15, "stk": 15}, {"id": 17679136, "fach": "47", "k": 47, "name": "RandM Tornado Big Puff Prefilled Pod - Watermelon Ice (1", "ist": 0, "max": 5, "stk": 5}]}, {"dev": 595815, "nr": "45", "farbe": "Blau", "hex": "#2f6fe4", "status": "OK", "stk": 209, "pos": [{"id": 17679043, "fach": "11", "k": 11, "name": "Fanta - peach", "ist": 0, "max": 7, "stk": 7}, {"id": 17679025, "fach": "15", "k": 15, "name": "Fanta - Strawberry", "ist": 4, "max": 7, "stk": 3}, {"id": 17679038, "fach": "18", "k": 18, "name": "Pepsi - Cherry Vanilla UK (330ml)", "ist": 3, "max": 7, "stk": 4}, {"id": 17679002, "fach": "20", "k": 20, "name": "Coca Cola", "ist": 4, "max": 9, "stk": 5}, {"id": 17679024, "fach": "21", "k": 21, "name": "Coca Cola -  Zero", "ist": 0, "max": 9, "stk": 9}, {"id": 17679022, "fach": "22", "k": 22, "name": "Paulaner Spezi", "ist": 2, "max": 7, "stk": 5}, {"id": 17678996, "fach": "23", "k": 23, "name": "Fanta", "ist": 4, "max": 9, "stk": 5}, {"id": 17679006, "fach": "24", "k": 24, "name": "Fanta - Exotic", "ist": 4, "max": 9, "stk": 5}, {"id": 17679007, "fach": "25", "k": 25, "name": "Fanta - Exotic", "ist": 5, "max": 9, "stk": 4}, {"id": 17679012, "fach": "30", "k": 30, "name": "Red Bull", "ist": 4, "max": 9, "stk": 5}, {"id": 17679016, "fach": "31", "k": 31, "name": "Red Bull - Sugar Free", "ist": 3, "max": 9, "stk": 6}, {"id": 17679013, "fach": "32", "k": 32, "name": "Red Bull - June Berry", "ist": 3, "max": 9, "stk": 6}, {"id": 17679014, "fach": "33", "k": 33, "name": "Red Bull - Kokos Blaubeerre", "ist": 1, "max": 9, "stk": 8}, {"id": 17678995, "fach": "34", "k": 34, "name": "Red Bull - Kokos Blaubeerre (250ml)", "ist": 4, "max": 9, "stk": 5}, {"id": 17679015, "fach": "35", "k": 35, "name": "Red Bull - Kokos Blaubeerre", "ist": 4, "max": 9, "stk": 5}, {"id": 17679028, "fach": "36", "k": 36, "name": "Red Bull - White Peach Summer Edition (250ml)", "ist": 3, "max": 9, "stk": 6}, {"id": 17678994, "fach": "37", "k": 37, "name": "Red Bull", "ist": 5, "max": 9, "stk": 4}, {"id": 17679046, "fach": "42", "k": 42, "name": "Red Bull - Apricot", "ist": 5, "max": 9, "stk": 4}, {"id": 17679040, "fach": "43", "k": 43, "name": "Red Bull - The Glacier Gletschereis-Himbeere (250ml)", "ist": 0, "max": 9, "stk": 9}, {"id": 17679035, "fach": "45", "k": 45, "name": "Red Bull - Cherry Sugarfree (250ml)", "ist": 3, "max": 9, "stk": 6}, {"id": 17679021, "fach": "46", "k": 46, "name": "Red Bull - The Glacier Gletschereis-Himbeere (250ml)", "ist": 0, "max": 9, "stk": 9}, {"id": 17679034, "fach": "47", "k": 47, "name": "Mio Mio Mate - Original (0,33l)", "ist": 1, "max": 9, "stk": 8}, {"id": 17679003, "fach": "48", "k": 48, "name": "Coca Cola - Cherry (0,33l)", "ist": 0, "max": 9, "stk": 9}, {"id": 17679004, "fach": "50", "k": 50, "name": "Bembel - Apfelwein Cola", "ist": 4, "max": 7, "stk": 3}, {"id": 17679030, "fach": "53", "k": 53, "name": "Three Sixty Vodka - Energy (330ml)", "ist": 0, "max": 9, "stk": 9}, {"id": 17679001, "fach": "54", "k": 54, "name": "Gorbatschow - Lemon (0,5l)", "ist": 2, "max": 9, "stk": 7}, {"id": 17679008, "fach": "55", "k": 55, "name": "Jack Daniel`s - Cola (0,33l)", "ist": 2, "max": 7, "stk": 5}, {"id": 17679000, "fach": "56", "k": 56, "name": "Jack Daniel`s - Cola (0,33l)", "ist": 2, "max": 7, "stk": 5}, {"id": 17678997, "fach": "60", "k": 60, "name": "Vio - Wasser medium (0,5l)", "ist": 4, "max": 8, "stk": 4}, {"id": 17679026, "fach": "61", "k": 61, "name": "Volvic - Wasser naturell (0,5l)", "ist": 2, "max": 8, "stk": 6}, {"id": 17678998, "fach": "62", "k": 62, "name": "Powerade - Mountain Blast", "ist": 2, "max": 8, "stk": 6}, {"id": 17679031, "fach": "63", "k": 63, "name": "Monster Energie - Ultra Zero Zucker (500ml)", "ist": 0, "max": 7, "stk": 7}, {"id": 17679037, "fach": "66", "k": 66, "name": "Desperados Dose (0,5)", "ist": 1, "max": 7, "stk": 6}, {"id": 17679010, "fach": "67", "k": 67, "name": "Krombacher (0,5l)", "ist": 0, "max": 7, "stk": 7}, {"id": 17679009, "fach": "68", "k": 68, "name": "Krombacher (0,5l)", "ist": 0, "max": 7, "stk": 7}]}]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='bss-packliste-'+D.datum;
+let hak={};try{hak=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){hak={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(hak))}catch(e){}};
+const [y,m,d]=D.datum.split('-').map(Number);
+const tag=new Date(y,m-1,d).toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+document.getElementById('datum').textContent='Sonderbefüllung · '+tag;
+document.getElementById('titel').textContent=`BSS-Kiosk: ${D.stueck} Stück für ${D.automaten.length} Automaten`;
+const maxStk=Math.max(...D.automaten.map(a=>a.stk));
+document.getElementById('bars').innerHTML=D.automaten.map(a=>`<div class="bar"><span>[${esc(a.nr)}] ${esc(a.farbe)}</span><div class="track"><div class="fill" style="width:${(a.stk/maxStk*100).toFixed(1)}%;background:${esc(a.hex)}"></div></div><span>${esc(a.stk)} Stk</span></div>`).join('');
+document.getElementById('nav').innerHTML=D.automaten.map(a=>`<a href="#a${esc(a.dev)}"><span class="dot" style="background:${esc(a.hex)}"></span>[${esc(a.nr)}] ${esc(a.farbe)}</a>`).join('')+`<a href="#lager">Sammelliste</a>`;
+document.getElementById('liste').innerHTML=D.automaten.map(a=>`<section class="m" id="a${esc(a.dev)}">
+<div class="mh"><span class="dot" style="background:${esc(a.hex)}"></span><h2>[${esc(a.nr)}] ${esc(a.farbe)}</h2><p>${a.pos.length} Fächer · ${esc(a.stk)} Stück · Device ${esc(a.dev)}</p></div>
+<div class="scroll"><table><thead><tr><th class="c"><span hidden>Erledigt</span></th><th>Fach</th><th>Artikel</th><th class="n">Stück</th></tr></thead><tbody>
+${a.pos.map(p=>{const k=a.dev+'-'+p.id;return `<tr data-k="${esc(k)}" class="${hak[k]?'done':''}"><td class="c"><input type="checkbox" id="c-${esc(k)}" aria-label="${esc(p.name)} erledigt" ${hak[k]?'checked':''}></td><td class="f">${esc(p.fach)}</td><td>${esc(p.name)}<br><small>Bestand ${esc(p.ist)} → ${esc(p.max)}</small></td><td class="n big">${esc(p.stk)}</td></tr>`}).join('')}
+<tr class="tot"><td></td><td></td><td>Summe</td><td class="n big">${esc(a.stk)}</td></tr>
+</tbody></table></div></section>`).join('');
+const sam={};
+for(const a of D.automaten)for(const p of a.pos){const s=sam[p.name]||(sam[p.name]={stk:0,wo:[]});s.stk+=p.stk;s.wo.push(`${a.farbe} ${p.fach} (${p.stk})`)}
+const lager=Object.entries(sam).sort((x,y)=>x[0].localeCompare(y[0],'de'));
+document.getElementById('lagerinfo').textContent=`${lager.length} Artikel · ${D.stueck} Stück`;
+document.querySelector('#lagertab tbody').innerHTML=lager.map(([n,s])=>`<tr><td>${esc(n)}</td><td class="n big">${s.stk}</td><td><small>${esc(s.wo.join(', '))}</small></td></tr>`).join('');
+const prog=()=>{const n=D.automaten.reduce((t,a)=>t+a.pos.filter(p=>hak[a.dev+'-'+p.id]).length,0);document.getElementById('prog').textContent=`Abgehakt: ${n} von ${D.items} Fächern`};
+prog();
+document.getElementById('liste').addEventListener('change',e=>{const tr=e.target.closest('tr[data-k]');if(!tr)return;const k=tr.dataset.k;if(e.target.checked)hak[k]=1;else delete hak[k];tr.classList.toggle('done',!!hak[k]);save();prog()});
+document.getElementById('reset').addEventListener('click',()=>{hak={};save();document.querySelectorAll('#liste tr[data-k]').forEach(tr=>{tr.classList.remove('done');tr.querySelector('input').checked=false});prog()});
+addEventListener('claude:export',e=>{e.detail.setRows('#liste',D.automaten.flatMap(a=>a.pos.map(p=>({Automat:`[${a.nr}] ${a.farbe}`,Fach:p.fach,Artikel:p.name,'Stück':String(p.stk),Erledigt:hak[a.dev+'-'+p.id]?'ja':'nein'}))))});
+}
+</script>
+</body>
+</html>
