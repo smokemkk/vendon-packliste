@@ -526,6 +526,9 @@ function flowApp(DATA) {
     return Math.round(n * 100) / 100;
   };
   let fahrtN = 0;
+  // SONDER-CHECKLISTE (einmalige Punkte aus den Tour-Daten, sonst leer)
+  const SO = P.sonder || null;
+  const sonderAuto = dev => { const mi = M_BY_DEV[dev]; if (SO && (SO.dev || {})[String(dev)] && mi != null) STEPS.push({id: 'x' + dev, nr: '\u2605', t: String(SO.titel), sub: DATA.machines[mi].label, ort: 1, sc: 1, soll: 0}); };
   const autoBlock = (dev, gebuendelt) => {
     const mi = M_BY_DEV[dev]; if (mi == null) return;
     const m = DATA.machines[mi];
@@ -534,6 +537,7 @@ function flowApp(DATA) {
     // als EIN Schritt fuer den ganzen Laden (siehe Standort-Aufbau) - hier bleibt dann nur Nr. 10.
     if (!gebuendelt) {
       add(5, {soll: sollMin(5, 1)});
+      sonderAuto(dev);
       add(6, {soll: sollMin(6, 1)});
       add(7, {soll: sollMin(7, 1)});
       // Bedarfs-Schritte: Sollzeit gilt JE EREIGNIS (ev:1) und zaehlt nicht je Automat in die
@@ -596,7 +600,7 @@ function flowApp(DATA) {
       id: 'sd' + sk + '_' + nr + 'g', nr, t: titel(nr), sub: gsub, ort: 1
     }, o));
     if (buendel) {
-      [5, 6, 7].forEach(nr => gpush(nr, {soll: sollMin(nr, devs.length)}));
+      [5, 6, 7].forEach(nr => { gpush(nr, {soll: sollMin(nr, devs.length)}); if (nr === 5) devs.forEach(sonderAuto); });
       [8, 9].forEach(nr => gpush(nr, {skip: 1, ev: 1, soll: sollMin(nr, 1), bn: bedarfN(nr, devs)}));
     }
     devs.forEach((dev, di) => {
@@ -640,6 +644,14 @@ function flowApp(DATA) {
   });
   // Tages-Abweichungen aus den Tour-Daten: Tour endet am letzten Standort bzw. Abschluss-Punkte entfallen.
   const ohneT = Array.isArray(P.ohne_tour) ? P.ohne_tour : [];
+  if (SO) Object.keys(SO.dev || {}).filter(d => M_BY_DEV[d] == null).forEach(d => {   // Tour-Automat ohne Ware heute: trotzdem anfahren
+    fahrtN++; STEPS.push({id: 'xl' + d, nr: 4, t: titel(4), sub: '\u2192 ' + SO.dev[d], fahrt: 1});
+    STEPS.push({id: 'xe' + d, nr: '\u2605', t: String(SO.titel), sub: SO.dev[d], ort: 1, sc: 1, soll: 0});
+  });
+  if (SO) (SO.danach || []).forEach((h, i) => {
+    fahrtN++; STEPS.push({id: 'xf' + i, nr: 4, t: titel(4), sub: '\u2192 ' + h.ziel, fahrt: 1});
+    h.autos.forEach((a, j) => STEPS.push({id: 'xd' + i + '_' + j, nr: '\u2605', t: String(SO.titel), sub: a, ort: 1, sc: 1, soll: 0}));
+  });
   if (!P.ohne_rueck) { fahrtN++; STEPS.push({id: 'frueck', nr: 4, t: titel(4), sub: '\u2192 zur\u00fcck', fahrt: 1}); }
   if (ohneT.indexOf(17) < 0) STEPS.push({id: 't17', nr: 17, t: titel(17), soll: sollMin(17, 1)});
   // Seit Katalog v16: Kontrollen am Tourende direkt nach Nr. 17 (Nr. 25), nur wenn im Katalog-Blatt dort.
@@ -791,6 +803,7 @@ function flowApp(DATA) {
     if (n < 0) { state.aktiv = null; springTop = true; save(); render(); speak('Tour komplett. Stark!'); }
     else laufe(n);
   };
+  window.sonderHak = i => { const id = STEPS[state.step].id, a = state.sonder = state.sonder || {}, k = a[id] = a[id] || {}; if (k[i]) delete k[i]; else k[i] = 1; save(); render(); };
   window.skipStep = () => {
     const s = STEPS[state.step];
     endePause(); stopTimer(); state.skipd[s.id] = 1;
@@ -1323,7 +1336,12 @@ function flowApp(DATA) {
     const mitlauf = !s.mode;
     setKopf();
     if (mitlauf) { springTop = false; scrollZiel = 'cur'; }
-    h += `<div class="stepcard${mitlauf ? ' fest' : ''}"><div class="shead"><span class="kbadge">Nr ${s.nr}</span><span class="stitle">${esc(s.t)}</span><span class="ssub">${esc(s.sub || '')}</span></div>${timerStreifen(s)}</div>`;
+    let scH = '';
+    if (s.sc) {
+      const hk = (state.sonder || {})[s.id] || {};
+      scH = SO.schritte.map((x, i) => `<div onclick="sonderHak(${i})" style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #8884;font-size:15px;font-weight:700;line-height:1.2"><span style="flex:0 0 26px;height:26px;line-height:23px;text-align:center;border:2px solid var(--acc);border-radius:7px">${hk[i] ? '\u2713' : ''}</span><span>${i + 1}. ${esc(x)}</span></div>`).join('');
+    }
+    h += `<div class="stepcard${mitlauf ? ' fest' : ''}"><div class="shead"><span class="kbadge">Nr ${s.nr}</span><span class="stitle">${esc(s.t)}</span><span class="ssub">${esc(s.sub || '')}</span></div>${timerStreifen(s)}${scH}</div>`;
     if (s.mode === 'pack') h = packUI(h);
     else if (s.mode === 'fill') h = fillUI(h, s);
     h = ablaufListe(h);
